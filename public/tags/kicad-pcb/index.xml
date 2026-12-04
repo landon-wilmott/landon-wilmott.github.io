@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>KiCad PCB on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</title>
+		<link>http://localhost:1313/tags/kicad-pcb/</link>
+		<description>Recent content in KiCad PCB on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/kicad-pcb/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>EC EN 340 Engineering Portfolio &amp; Resume Overview</title>
+				<link>http://localhost:1313/portfolio-overview/</link>
+				<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/portfolio-overview/</guid>
+				<description>&lt;h2 id=&#34;1-professional-introduction--target-role&#34;&gt;1. Professional Introduction &amp;amp; Target Role&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Target Role:&lt;/strong&gt; &lt;strong&gt;Security Infrastructure Engineer / DevSecOps &amp;amp; Data Center Systems Engineer&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;I am &lt;strong&gt;Landon Wilmott&lt;/strong&gt;, a Computer Engineering student at &lt;strong&gt;Brigham Young University (GPA: 3.88)&lt;/strong&gt; with a minor in &lt;strong&gt;Cybersecurity&lt;/strong&gt;, an inducted member of &lt;strong&gt;Tau Beta Pi&lt;/strong&gt; (&lt;em&gt;The Engineering Honor Society&lt;/em&gt;, Utah Beta Chapter), and an A.S. graduate from Weber State University. Alongside my engineering coursework, I serve as &lt;strong&gt;Endpoint Engineering and Security Manager&lt;/strong&gt; at &lt;strong&gt;BYU Life Sciences IT&lt;/strong&gt;, where I directly manage and mentor a team of &lt;strong&gt;8 student technicians&lt;/strong&gt; and track/remediate security vulnerabilities across &lt;strong&gt;1,200+ endpoints&lt;/strong&gt; (after previously reducing vulnerability exposure by 20% across 200+ endpoints as an IT Specialist).&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

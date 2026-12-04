@@ -12,17 +12,17 @@
           <span class="rubric-tag">Iterative Improvement</span>
           <h4 class="mb-3"><i class="fas fa-sync-alt me-2"></i>Evidence of Revision Based on Feedback</h4>
           <p class="secondary-font">
-            Both my circuit designs and this engineering portfolio underwent structured revisions following instructor, TA, and peer feedback:
+            Both my circuit hardware and this portfolio underwent major quantitative revisions driven by TA feedback and bench measurements:
           </p>
           <ul class="secondary-font ps-3">
             <li class="mb-2">
-              <strong>Portfolio Framing &amp; Navigation Revision:</strong> Earlier versions of my site presented raw procedural notes (labeled simply <em>"Context"</em> and <em>"Procedure"</em>) without a clear target role or site-wide navigation. Based on portfolio feedback, I added a focused <strong>Target Role (Security Infrastructure &amp; Data Center Hardware Engineer)</strong>, an organized <strong>Table of Contents &amp; Sticky Navigation Bar</strong>, and restructured every artifact into <em>The Problem → My Contribution → The Result → What This Artifact Demonstrates</em>.
+              <strong>Replacing Ideal 120 dB Claims with Loaded + GBW &amp; <code>M1.cir</code> Results (Artifacts 1 &amp; 2):</strong> Following TA feedback, I replaced naive resistor-ratio gain claims (1 MΩ / 1 kΩ → 120 dB) with labeled NGspice Bode/sweep plots quantifying passive HPF loading (−20.1 dB), LPF loading (−3.2 dB), and MCP6002 1 MHz GBW (84.4 dB small-signal / 74.4 dB in <code>M1.cir</code>), numerically verified 1481 Hz rail ripple attenuation (30.0 mV → <strong>1.44 µV</strong>, <strong>−86.4 dB</strong>), and reconciled <code>Is = 1 pA</code> (Test 1 noise mode, V<sub>n</sub> = 0.296 V<sub>pp</sub>) with the true <code>Is = 40 nA</code> player signal (V<sub>s</sub> = 1.054 V<sub>pp</sub>, <strong>V<sub>s</sub> − V<sub>n</sub> = 0.758 V<sub>pp</sub></strong>, 9-frequency flatness <strong>0.655 &lt; 0.707</strong>).
             </li>
             <li class="mb-2">
-              <strong>Coupling Capacitor &amp; Virtual Ground Node Revision (Artifacts 1 &amp; 4):</strong> Initial schematic drafts risked grounding coupling capacitors (<code>C6</code>/<code>C7</code>) or referencing single-supply op-amps directly to <code>0V</code>, causing severe rail clipping. Following simulation diagnostics and lab feedback, I placed the reference ground between matched $100\text{k}\Omega$ divider resistors (<code>R2</code>/<code>R3</code> for $\pm 1.65\text{V}$ rails; <code>R7</code>/<code>R8</code> for $+4.5\text{V}$ biasing) and routed coupling capacitors strictly in series.
+              <strong>SPICE → Breadboard → Two-Sided KiCad PCB Revision (Artifact 3):</strong> Added a quantitative Before/After SPICE netlist check (−40.8 dB at 100 Hz), then eliminated all 6 noise-pickup passive RC stages on our breadboard in favor of an asymmetric 2-stage active MCP6002 filter (1–10 kHz 60 dB + 1–6 kHz 46 dB) and 100 Ω stiff virtual ground—cutting flatness droop from <strong>0.655 → 0.121</strong> (breadboard) and achieving <strong>308.0 mV net signal (0.332 flatness, 8.0 / 8.0 + bonus)</strong> and <strong>81.0 mV CAT4104 Tx passoff</strong> on our soldered PCB at 40 feet.
             </li>
             <li class="mb-0">
-              <strong>Multi-Pole Roll-Off Upgrade (Artifact 2):</strong> When single-pole filtering allowed residual $100\text{Hz}$ and $20\text{kHz}$ photodiode noise to bleed into the $1250\text{Hz}\text{–}3666\text{Hz}$ window, I revised the architecture by adding 3-stage cascaded passive RC high-pass ($f_L \approx 1\text{kHz}$) and low-pass ($f_H \approx 10\text{kHz}$) sections around the dual active op-amp stages.
+              <strong>Experimental Lab 4 LED Fit &amp; Single-Supply IC Limit Audit (Artifacts 4 &amp; 5):</strong> Added our Lab 4 VP2106 PMOS oscilloscope characterization (1,999 points, I<sub>S</sub> = 8.48 × 10⁻¹¹ A, n = 3.71, R<sub>S</sub> = 0.76 Ω, <strong>±2.0% hardware error</strong>) and verified the Light-Following Robot's +4.50 V / 0.00 V offsets, ±0.50 V swing, and 9.0 V vs. MCP6002 6.0 V supply limits.
             </li>
           </ul>
         </div>
@@ -38,13 +38,13 @@
           </p>
           <ul class="secondary-font ps-3">
             <li class="mb-2">
-              <strong>Synthesize Multi-Stage Active &amp; Passive Filters from Specifications:</strong> At the start of EC EN 340, I could solve textbook KVL/KCL equations on paper, but I did not know how to design a complete signal-conditioning chain to extract a $1\text{pA}$ target signal buried under milliamps of ambient noise. I can now calculate RC pole/zero corner frequencies ($f_c = \frac{1}{2\pi RC}$), cascade inverting bandpass op-amp stages for $120\text{dB}$ passband gain, and shape steep roll-off skirts without saturating the amplifier rails.
+              <strong>Take a Mixed-Signal Circuit from SPICE to a Custom Fabricated KiCad PCB:</strong> At the start of EC EN 340, I had never laid out a printed circuit board, routed a virtual-ground copper plane, or debugged breadboard EMI pickup using 100 kHz FFT captures. I can now design, simulate, prototype, route in KiCad, solder, and range-test a complete 3.3 V optical transceiver PCB at 40 feet.
             </li>
             <li class="mb-2">
-              <strong>Design Single-Supply Virtual Grounds &amp; Power Decoupling Networks:</strong> Previously, I assumed op-amps always had ideal $\pm V_{CC}$ bench supplies. I can now design practical battery-powered single-supply circuits ($9\text{V}$ or $3.3\text{V}$) using mid-rail virtual ground dividers, multi-decade bypass capacitors ($1\text{mF}$ + $1\ \mu\text{F}$), and AC-coupling blocks so real-world embedded sensors operate cleanly without clipping.
+              <strong>Model Real-World Non-Idealities (Loading, Op-Amp GBW &amp; Diode R<sub>S</sub>):</strong> Rather than multiplying idealized textbook formulas (A<sub>v</sub> = −R<sub>f</sub> / R<sub>in</sub> or V<sub>d</sub> = 0.7 V), I can quantify passive RC inter-stage loading, predict 1 MHz GBW upper-band droop, extract custom semiconductor SPICE parameters (I<sub>S</sub>, n, R<sub>S</sub>) via Python curve fitting within ±2.0%, and audit IC datasheet supply limits (6.0 V max on MCP6002).
             </li>
             <li class="mb-0">
-              <strong>Verify &amp; Debug Complex Topologies in NGspice Before Hardware Build:</strong> I can now translate schematic constraints into SPICE netlists, run AC sweep and transient analyses to diagnose node errors, and validate signal integrity before soldering or breadboarding.
+              <strong>Debug Bench Instrumentation &amp; Hardware Discrepancies Methodically:</strong> From resolving shared oscilloscope BNC ground-clip shorts in Lab 4 to identifying 6250 Hz 5th-harmonic square-wave feedthrough and adapting to PCB drill/footprint mismatches in Lab 3, I can diagnose root causes across simulation and physical hardware.
             </li>
           </ul>
         </div>
@@ -58,14 +58,14 @@
               <span class="rubric-tag">Mission Alignment</span>
               <h4 class="mb-3"><i class="fas fa-university me-2"></i>Connection to the Aims of a BYU Education</h4>
               <p class="secondary-font mb-3">
-                My work in EC EN 340 and my career preparation in cybersecurity and hardware infrastructure directly embody two core pillars from the <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Aims of a BYU Education (aims.byu.edu)</a>:
+                My work in EC EN 340, my induction into <strong>Tau Beta Pi</strong>, and my career preparation in security infrastructure directly embody two core pillars from the <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Aims of a BYU Education (aims.byu.edu)</a>:
               </p>
               <ul class="secondary-font ps-3 mb-0">
                 <li class="mb-2">
-                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Intellectually Enlarging</a>:</strong> BYU defines an intellectually enlarging education as one that integrates abstract theory with practical problem-solving competence. In EC EN 340, designing a dual-op-amp bandpass filter to isolate a $1250\text{Hz}\text{–}3666\text{Hz}$ optical signal from a $1481\text{Hz}$ power-line ripple and $100\text{Hz}/20\text{kHz}$ interference required uniting frequency-domain mathematics with real physical constraints like rail headroom and component tolerances. This same analytical rigor powers my work in network virtualization and security infrastructure—where theoretical protocols meet physical hardware realities.
+                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Intellectually Enlarging</a>:</strong> BYU defines an intellectually enlarging education as uniting rigorous theory with practical competence. In EC EN 340, bridging mathematical transfer functions and Shockley diode equations with physical realities—passive stage loading, 1 MHz op-amp gain-bandwidth limits, 1481 Hz supply ripple, oscilloscope ground loops, and custom two-sided PCB layout—taught me to back every engineering claim with measured evidence. This same cross-layer rigor drives my work in network virtualization and security infrastructure.
                 </li>
                 <li class="mb-0">
-                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Lifelong Learning and Service</a> &amp; <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Character Building</a>:</strong> Engineering and cybersecurity are disciplines of stewardship. Whether I am supervising student technicians in BYU's computer labs, verifying an NGspice netlist line-by-line so a circuit functions reliably, or hardening critical data center infrastructure, disciplined verification and continuous learning allow me to build dependable systems that protect and serve others with integrity.
+                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Lifelong Learning and Service</a> &amp; <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Character Building</a>:</strong> Engineering and cybersecurity are disciplines of honest stewardship—reflected in Tau Beta Pi's motto, <em>"Integrity and Excellence in Engineering."</em> Whether mentoring 8 student technicians at BYU Life Sciences IT, revising an analysis when empirical data shows 74.4–84.4 dB rather than an idealized 120 dB, or hardening critical server infrastructure, intellectual honesty and disciplined verification allow me to build dependable systems that serve others with integrity.
                 </li>
               </ul>
             </div>
@@ -78,7 +78,7 @@
                 <a class="btn btn-sm btn-outline-primary mb-2 w-100" href="https://aims.byu.edu/" target="_blank" rel="noopener">
                   Visit aims.byu.edu ↗
                 </a>
-                <a class="btn btn-sm btn-outline-secondary w-100" href="/portfolio-overview/#connection-to-byu-aims">
+                <a class="btn btn-sm btn-outline-secondary w-100" href="/portfolio-overview/#6-connection-to-byu-aims">
                   Read Full Aims Reflection →
                 </a>
               </div>

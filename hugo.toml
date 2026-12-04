@@ -15,6 +15,12 @@ enableRobotsTXT = true
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 4
@@ -38,7 +44,7 @@ enableRobotsTXT = true
 [[Menus.main]]
   identifier = "education-link"
   name = "Education"
-  title = "Education & Certifications"
+  title = "Education, Honors & Certifications"
   url = "/#education"
   weight = 3
 
@@ -64,7 +70,7 @@ enableRobotsTXT = true
 
 [[Menus.main]]
   identifier = "toc-exp"
-  name = "2. Experience & Education"
+  name = "2. Experience, Honors & Education"
   url = "/#experience"
   parent = "toc-dropdown"
   weight = 2
@@ -78,7 +84,7 @@ enableRobotsTXT = true
 
 [[Menus.main]]
   identifier = "toc-artifacts"
-  name = "4. EC EN 340 Artifacts (All 4)"
+  name = "4. EC EN 340 Artifacts (All 5)"
   url = "/#projects"
   parent = "toc-dropdown"
   weight = 4
@@ -106,7 +112,7 @@ enableRobotsTXT = true
 
 [params]
   title = "Landon Wilmott"
-  description = "Security Infrastructure Engineer & BYU Computer Engineering Portfolio (GPA 3.88) for Landon Wilmott, featuring Ansible/Proxmox/K3s Infrastructure-as-Code, EC EN 340 circuit design artifacts, and BYU Aims alignment."
+  description = "Security Infrastructure Engineer & BYU Computer Engineering Portfolio (3.88 GPA, Tau Beta Pi Engineering Honor Society) for Landon Wilmott, featuring Ansible/Proxmox/K3s Infrastructure-as-Code, verified EC EN 340 PCB & circuit artifacts, and BYU Aims alignment."
   googleSiteVerification = "r1SqGzMbYH_vaCO-ls_hxqSfWCJ7SLDKWNMc9Dnx1yA"
   favicon = "/fav.png"
   useBootstrapCDN = false
@@ -139,10 +145,10 @@ enableRobotsTXT = true
 
   [params.hero]
     enable = true
-    intro = "BYU Computer Engineering (3.88 GPA) • Cybersecurity Minor • CompTIA Sec+ / Net+ / A+"
+    intro = "BYU Computer Engineering (3.88 GPA) • Tau Beta Pi Honor Society • Cybersecurity Minor • CompTIA Sec+ / Net+ / A+"
     title = "Landon Wilmott"
     subtitle = "Target Role: Security Infrastructure & Systems Engineer"
-    content = "Computer Engineering student at Brigham Young University (3.88 GPA) and Endpoint Engineering & Security Manager at BYU Life Sciences IT overseeing 8 student technicians and 1,200+ endpoints. Certified in CompTIA Security+, Network+, and A+, with a proven track record in automating server deployments, distributed intrusion prevention (CrowdSec), and zero-trust security hardening using Ansible, Docker, Proxmox, Longhorn, and K3s Kubernetes."
+    content = "Computer Engineering student at Brigham Young University (3.88 GPA), inducted member of the **Tau Beta Pi Engineering Honor Society**, and **Endpoint Engineering & Security Manager** at BYU Life Sciences IT overseeing 8 student technicians and 1,200+ endpoints. Certified in CompTIA Security+, Network+, and A+, specializing in resilient, security-first infrastructure—from automated Proxmox/K3s/Ansible deployments and distributed CrowdSec intrusion prevention down to custom two-sided PCB hardware verification."
     image = "/images/circuit_hero.svg"
     [params.hero.bottomImage]
       enable = true
@@ -152,6 +158,9 @@ enableRobotsTXT = true
       url = "#experience"
       download = false
       newPage = false
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-linkedin"
+      url = "https://www.linkedin.com/in/landon-wilmott-1a92a61ba/"
     [[params.hero.socialLinks.fontAwesomeIcons]]
       icon = "fab fa-github"
       url = "https://github.com/landon-wilmott"
@@ -171,20 +180,20 @@ enableRobotsTXT = true
     targetRole = "Security Infrastructure Engineer / DevSecOps & Data Center Systems Engineer"
     image = "/images/profile_badge.svg"
     content = """
-I am a **Computer Engineering** student at **Brigham Young University (GPA: 3.88)** with a minor in **Cybersecurity**, currently serving as **Endpoint Engineering and Security Manager** for BYU Life Sciences IT, where I manage a team of 8 student technicians and track/remediate vulnerabilities across **1,200+ organizational endpoints**.
+I am a **Computer Engineering** student at **Brigham Young University (GPA: 3.88)** with a minor in **Cybersecurity** and an inducted member of **Tau Beta Pi** (*The Engineering Honor Society*, Utah Beta Chapter). Alongside my engineering coursework, I serve as **Endpoint Engineering and Security Manager** for **BYU Life Sciences IT**, where I directly mentor a team of **8 student technicians**, standardize engineering procedures, and remediate security vulnerabilities across **1,200+ organizational endpoints**.
 
-I specialize in building resilient, **security-first infrastructure**—from automated Linux server provisioning, **Proxmox LXC virtualization**, **3-node K3s Kubernetes clusters**, **Longhorn distributed storage**, and **Ansible Infrastructure as Code (IaC)** down to physical-layer analog/digital hardware design (**EC EN 340**).
+I specialize in building reliable, **security-first systems across the full stack**—connecting enterprise Linux hardening, **Proxmox LXC virtualization**, **3-node K3s Kubernetes clusters**, **Longhorn + Cloudflare R2** disaster recovery, and **Ansible Infrastructure as Code (IaC)** with physical-layer analog/mixed-signal PCB design and bench verification (**EC EN 340**).
 """
     [params.about.skills]
       enable = true
-      title = "Technical Stack, Security Tooling & Certifications:"
+      title = "Honors, Certifications & Technical Stack:"
       items = [
-        "**Certifications:** CompTIA Security+, Network+, A+",
+        "**Honors & Certifications:** Tau Beta Pi Engineering Honor Society • CompTIA Security+, Network+, A+",
         "**IaC & Virtualization:** Proxmox VE (LXC/KVM), Ansible, OpenTofu, Docker, Portainer",
         "**Kubernetes & Cloud DR:** 3-Node K3s, Longhorn Block Storage, Traefik ACME TLS, Cloudflare R2 & Tunnels",
         "**Security & Hardening:** CrowdSec LAPI + Bouncers, UFW, Fail2Ban, SSH ed25519, Tailscale VPN, Vaultwarden",
         "**Languages & OS:** C, C++, Python, Java, Bash • Linux (Ubuntu Server, Fedora, Kali), Windows, macOS",
-        "**Hardware & Circuit Design:** NGspice Simulation, Cascaded Active Filters, Virtual-Ground Op-Amps"
+        "**Hardware & PCB Engineering:** KiCad 2-Layer PCB Layout, NGspice Simulation, Active Op-Amp Filters, MOSFET/LED Modeling, 100 kHz FFT Verification"
       ]
 
   [params.experience]
@@ -251,15 +260,16 @@ I specialize in building resilient, **security-first infrastructure**—from aut
 
   [params.education]
     enable = true
-    title = "Education & Industry Certifications"
+    title = "Education, Honors & Industry Certifications"
     index = true
     [[params.education.items]]
       title = "B.S. in Computer Engineering (Minor in Cybersecurity)"
       date = "Sep 2025 - Apr 2028"
       GPA = "3.88 / 4.00"
       content = """
-**Relevant Coursework & Focus Areas:**
-- **EC EN 340 (Electronic Circuit Design 1):** Op-Amp Active Filters, Virtual Ground Biasing, Power Decoupling, Diode/Transistor Circuits, and NGspice Simulation.
+**Academic Honors & Relevant Focus Areas:**
+- **Engineering Honor Society:** Inducted Member of **Tau Beta Pi (ΤΒΠ)** — Utah Beta Chapter at BYU.
+- **EC EN 340 (Electronic Circuit Design 1):** Two-Sided KiCad PCB Design & Fabrication, Dual Op-Amp Optical Transceivers (40-ft Laser Tag Passoff), MOSFET/LED Semiconductor Parameter Extraction, Virtual-Ground Decoupling, and NGspice Verification.
 - **Cybersecurity & Infrastructure Engineering:** Vulnerability Management, Network Virtualization, Linux Hardening, Infrastructure as Code (Ansible/K3s), and Systems Administration.
 - **BYU Aims Integration:** Uniting *Intellectually Enlarging* engineering theory with practical hardware and security stewardship ([aims.byu.edu](https://aims.byu.edu/)).
 """
@@ -270,6 +280,19 @@ I specialize in building resilient, **security-first infrastructure**—from aut
         enable = true
         name = "Jump to EC EN 340 Artifacts ↓"
         url = "#projects"
+
+    [[params.education.items]]
+      title = "Member — Tau Beta Pi Engineering Honor Society (ΤΒΠ)"
+      date = "Inducted Member"
+      content = """
+Inducted into **Tau Beta Pi** (Utah Beta Chapter, Brigham Young University), the nation's oldest and most prestigious all-discipline engineering honor society:
+- **Selective Engineering Distinction:** Membership invitation is restricted to the **top 1/8 of junior** and **top 1/5 of senior** engineering students who demonstrate distinguished scholarship alongside exemplary character and integrity (*"Integrity and Excellence in Engineering"*).
+"""
+      [params.education.items.school]
+        name = "Tau Beta Pi — Utah Beta Chapter (BYU)"
+        url = "https://www.tbp.org"
+      [params.education.items.featuredLink]
+        enable = false
 
     [[params.education.items]]
       title = "CompTIA Security+, Network+, and A+ Certifications"
@@ -300,64 +323,78 @@ Completed foundational mathematics, sciences, and general education degree requi
 
   [params.projects]
     enable = true
-    title = "Selected EC EN 340 Artifacts (4 Artifacts)"
-    subtitle = "Each selected artifact below includes a structured explanation of **The Problem**, **My Contribution**, **The Result**, and **What the Artifact Demonstrates**, along with schematic visuals and links to the full technical write-ups."
+    title = "Selected EC EN 340 Artifacts (5 Verified Simulation & Hardware Artifacts)"
+    subtitle = "Each selected artifact below presents **The Problem**, **My Contribution**, **The Result** (backed by verified **NGspice Bode/Transient plots**, **100 kHz oscilloscope/FFT hardware captures**, and **fabricated KiCad PCB results**), and **What the Artifact Demonstrates**."
 
     [[params.projects.items]]
-      title = "Artifact 1: Power Supply Rail Splitter & 3-Stage Ripple Decoupling Network"
-      image = "/images/artifact1_rail_splitter.png"
-      badges = ["EC EN 340", "Power Integrity", "Virtual Ground", "NGspice"]
+      title = "Artifact 1: Power Supply Rail Splitter & Numerical 1481 Hz Ripple Decoupling (SPICE to PCB)"
+      image = "/images/plot_artifact1_ripple.png"
+      badges = ["EC EN 340", "-86.4 dB Ripple (1.44 µV)", "±1.63V SPICE / ±1.50V PCB", "50 Ω Stiff Vgnd"]
       content = """
-* **The Problem:** Our optical receiver was powered by a single $3.3\\text{V}$ DC source (`V1`) contaminated with a $30\\text{mV}$ ($1481\\text{Hz}$) AC ripple—directly inside our $1250\\text{Hz}\\text{–}3666\\text{Hz}$ passband—while the op-amps required clean, symmetric $+1.65\\text{V}$ (`vp`) and $-1.65\\text{V}$ (`vn`) dual rails.
-* **My Contribution:** Designed a 3-stage cascaded RC low-pass decoupling filter ($R = 10\\ \\Omega, C = 159\\ \\mu\\text{F}, f_c \\approx 100\\text{Hz}$) feeding a matched $100\\text{k}\\Omega$ voltage divider (`R2`/`R3`). Strategically placed the reference ground (`0V`) between `R2` and `R3` with parallel $1\\text{mF}$ bulk and $1\\ \\mu\\text{F}$ bypass capacitors.
-* **The Result:** Generated rock-solid **$v_p = +1.65\\text{V}$** and **$v_n = -1.65\\text{V}$** rails while heavily attenuating the $1481\\text{Hz}$ supply ripple before it could modulate the high-gain amplifier stages.
-* **What This Demonstrates:** Power integrity engineering, virtual ground synthesis, multi-decade capacitor bypassing, and constraint-driven SPICE modeling.
+* **The Problem:** Our 3.3 V Laser Tag receiver (`V1`) carried **30.0 mV peak (1481 Hz) digital ripple** directly inside our 1250–3636 Hz player passband while requiring &gt; 0.5 V photodiode reverse bias (V(in)<sub>DC</sub> &lt; 2.8 V) and drift-free split rails.
+* **My Contribution:** Designed and numerically verified a 3-stage 10 Ω / 159 µF RC low-pass power filter (f<sub>c</sub> ≈ 100 Hz) plus 1 mF ‖ 1 µF rail bypass banks in NGspice, then lowered the virtual-ground divider (`R2`/`R3`) from 100 kΩ to **100 Ω** (Z<sub>th</sub> = 50 Ω) on our final two-sided KiCad PCB.
+* **The Result:** Attenuated 1481 Hz ripple step-by-step from **30.00 mV → 2.00 mV → 133.8 µV → 1.44 µV peak (−86.4 dB)**, held **0.80 V photodiode reverse bias** (V(in)<sub>DC</sub> = 2.50 V), and stabilized split rails at **±1.63 V** (`M1.cir`) and **±1.50 V** (final PCB).
+* **What This Demonstrates:** Quantitative power-integrity verification, Thevenin virtual-ground stiffening, and system-level ripple coupling analysis.
 """
       [params.projects.items.featured]
-        name = "Read Full Artifact 1 →"
+        name = "View Plots & Full Artifact 1 →"
         link = "/posts/artifact-1-rail-splitter/"
 
     [[params.projects.items]]
-      title = "Artifact 2: Dual Op-Amp Cascaded Bandpass Noise Filter (1.25–3.67 kHz)"
-      image = "/images/artifact2_bandpass_chain.png"
-      badges = ["EC EN 340", "Active Bandpass", "120 dB Gain", "Bode Design"]
+      title = "Artifact 2: Dual Op-Amp Optical Receiver — Loading, 1 MHz GBW, 40 nA/1 pA SNR & Flatness"
+      image = "/images/plot_artifact2_bode_transient.png"
+      badges = ["EC EN 340", "Loading + 1 MHz GBW", "Vs - Vn = 0.758 Vpp", "9-Freq Flatness: 0.655"]
       content = """
-* **The Problem:** Using at most two op-amps, isolate a tiny $1\\text{pA}$ ($2000\\text{Hz}$) photodiode signal (`Is`) buried under a $1\\text{mA}$ DC offset (`In1`), two $400\\text{nA}$ noise sources at $100\\text{Hz}$ (`In2`) and $20\\text{kHz}$ (`In3`), and a $1481\\text{Hz}$ power ripple so only the **$1250\\text{Hz}\\text{–}3666\\text{Hz}$** band passes.
-* **My Contribution:** Architected a hybrid filter chain with lower corner $f_L = 1000\\text{Hz}$ and upper corner $f_H = 10\\text{kHz}$: a 3-stage passive RC high-pass input filter ($15\\text{nF}/10.6\\text{k}\\Omega$), two cascaded inverting bandpass op-amps ($R_{in}=1\\text{k}\\Omega, C_{in}=159\\text{nF}, R_f=1\\text{M}\\Omega, C_f=15.9\\text{pF}$, yielding $60\\text{dB}$ gain/stage), and a 3-stage passive RC low-pass output filter ($1.6\\text{k}\\Omega/10\\text{nF}$).
-* **The Result:** Achieved **$120\\text{dB}$ ($10^6\\text{ V/V}$) passband amplification** across $1250\\text{Hz}\\text{–}3666\\text{Hz}$ while sharply attenuating DC, $100\\text{Hz}$, and $20\\text{kHz}$ noise without rail saturation.
-* **What This Demonstrates:** Multi-pole filter synthesis, corner-frequency calculation, high-gain cascaded amplifier staging, and SNR optimization.
+* **The Problem:** Isolate a **40 nA player signal** (v<sub>in</sub> = 0.20 mV<sub>pp</sub> across R<sub>1</sub> = 2.5 kΩ) across nine player frequencies (1250–3636 Hz) from 1 mA DC sunlight, 400 nA interferers (100 Hz &amp; 20 kHz), and 1481 Hz ripple using ≤ 2 op-amps—accounting for passive RC loading and MCP6002 1 MHz GBW rather than ideal 120 dB resistor ratios.
+* **My Contribution:** Modeled the hybrid active/passive filter in NGspice, quantifying why 3-stage HPF loading (**−20.1 dB**), 3-stage LPF loading (**−3.2 dB**), and MCP6002 1 MHz GBW (f<sub>3dB</sub> = 1 kHz at 60 dB gain) yield **84.4 dB (36.9 MΩ) small-signal gain** and **74.4 dB (1.054 V<sub>pp</sub>) in `M1.cir`**, and reconciled `Is = 1 pA` (Test 1 noise-test setting) with the true `Is = 40 nA` signal condition.
+* **The Result:** Passed all `M1.cir` specs with **V<sub>s</sub> = 1.054 V<sub>pp</sub>** (2000 Hz), **V<sub>n</sub> = 0.296 V<sub>pp</sub>** (`Is = 1 pA`), **Signal-Minus-Noise V<sub>s</sub> − V<sub>n</sub> = 0.758 V<sub>pp</sub>** (3.8× spec, unclipped inside ±1.63 V), and 9-frequency flatness **0.655 &lt; 0.707** (1.099 V<sub>pp</sub> max to 0.664 V<sub>pp</sub> min).
+* **What This Demonstrates:** Non-ideal active filter modeling (inter-stage loading + GBW poles), multi-tone SNR verification, and passband flatness auditing.
 """
       [params.projects.items.featured]
-        name = "Read Full Artifact 2 →"
+        name = "View Plots & Full Artifact 2 →"
         link = "/posts/spice-simulation-lab/"
 
     [[params.projects.items]]
-      title = "Artifact 3: Single-Supply Light-Following Robot Filter & Virtual Ground Biasing"
-      image = "/images/NGspice_project_2.png"
-      badges = ["EC EN 340", "Single-Supply 9V", "Robotics Sensor", "AC Coupling"]
+      title = "Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB & 40-ft Optical Passoff (Lab 3)"
+      image = "/images/lab3_pcb_front_back.png"
+      badges = ["KiCad 2-Layer PCB", "308.0 mV Net @ 40 ft (8/8)", "0.121 / 0.332 Flatness", "CAT4104 81.0 mV Tx"]
       content = """
-* **The Problem:** Process a $1\\text{kHz}$ pulsed optical beacon (`I1 = 0.1 mA`) for a light-following robot operating from a single $9\\text{V}$ battery (`V1`) and $0\\text{V}$ ground, while filtering out ambient room lighting that would otherwise clip the signal against the $0\\text{V}$ rail.
-* **My Contribution:** Designed an AC-coupled inverting amplifier ($R_4 = 10\\text{M}\\Omega, R_5 = 50\\text{M}\\Omega, |A_v| = 5\\text{ V/V}$) with op-amp rails at $9\\text{V}$ and $0\\text{V}$, using a matched $100\\text{k}\\Omega$ divider (`R7`/`R8`) to bias the non-inverting input (`+`) to a $+4.5\\text{V}$ virtual ground, paired with input ($C_1 = 1\\ \\mu\\text{F}$) and output ($C_2 = 1\\ \\mu\\text{F}, R_9 = 1\\text{M}\\Omega$) DC-blocking stages.
-* **The Result:** Enabled full symmetric AC swing centered at $+4.5\\text{V}$ inside the op-amp without clipping, and restored a clean $0\\text{V}$-centered output waveform (`out`) immune to ambient room light.
-* **What This Demonstrates:** Single-supply op-amp biasing, DC blocking / AC restoration, and practical embedded sensor conditioning.
+* **The Problem:** Early SPICE drafts clipped from 1-stage passive leakage, and on a physical breadboard our 6 high-impedance passive RC stages acted as ambient noise antennas and caused 39.6% upper-band droop—requiring a hardware redesign and custom 2-layer PCB for 40-foot Laser Tag passoff.
+* **My Contribution:** Verified the **Before/After** SPICE netlist upgrade (−40.8 dB @ 100 Hz), eliminated the 6 passive RC stages on hardware in favor of an asymmetric 2-stage active MCP6002 filter (`1.01–10.6 kHz` 60 dB + `1.12–5.31 kHz` 46 dB), and designed/soldered a two-sided **KiCad PCB** with a `Vgnd` plane and **70 mA CAT4104 IR LED transmitter**.
+* **The Result:** Improved receiver flatness from **0.655 (SPICE) → 0.121 (Breadboard, 400.5 mV net)** and achieved **8.0 / 8.0 + Leaderboard Bonus on our final PCB at 40 ft**: **308.0 mV net signal** (9.3× spec), **0.332 flatness**, and **81.0 mV (193.0 mV<sub>pp</sub> TD) transmitter peak** (`+6.8%` over breadboard).
+* **What This Demonstrates:** Full-lifecycle PCB engineering (SPICE → Breadboard → KiCad → 40-ft FFT/TD passoff), EMI troubleshooting, and DFM assembly adaptation.
 """
       [params.projects.items.featured]
-        name = "Read Full Artifact 3 →"
-        link = "/posts/second-artifact/"
+        name = "View PCB, FFTs & Artifact 3 →"
+        link = "/posts/artifact-4-netlist-verification/"
 
     [[params.projects.items]]
-      title = "Artifact 4: NGspice Netlist Verification, Capacitor Routing Audit & Revision"
-      image = "/images/NGspice_M1_screenshot.png"
-      badges = ["EC EN 340", "SPICE Netlist", "Debugging & Audit", "Iterative Revision"]
+      title = "Artifact 4: Experimental LED Characterization, PMOS Sweep & SPICE Model Fit (Lab 4)"
+      image = "/images/plot_lab4_led_characterization.png"
+      badges = ["Lab 4 Hardware", "VP2106 PMOS Sweep", "Python Non-Linear Fit", "±2.0% Hardware Error"]
       content = """
-* **The Problem:** Early iterations of the optical receiver netlist suffered from signal loss and insufficient out-of-band roll-off due to mis-grounded coupling capacitors (`C6`/`C7`, `C23`/`C24`) and strict requirements to preserve starter components (`V1`, `I1`, `R1`) unchanged.
-* **My Contribution:** Conducted a node-by-node netlist audit to route all coupling capacitors strictly in series without grounding them, verified shunt bypass capacitor terminations at node `0`, preserved starter `V1`/`I1`/`R1` interconnections, and upgraded single-pole filters into 3-stage RC cascades based on feedback.
-* **The Result:** Eliminated schematic-to-netlist discrepancies, achieved steep 4th-order roll-off outside the $1\\text{kHz}\\text{–}10\\text{kHz}$ window, and passed 100% of Milestone 1 simulation checks.
-* **What This Demonstrates:** Systematic root-cause debugging, SPICE netlist fluency, strict interface compliance, and feedback-driven engineering iteration.
+* **The Problem:** Characterize a physical transmitter LED from **0 mA to 150 mA** (exceeding function-generator current limits), resolve oscilloscope shared-ground probe shorts, extract non-ideal SPICE diode parameters (`Is, N, Rs`), and hit 10 mA and 100 mA within &lt; 5% error at 5.0 V.
+* **My Contribution:** Built a high-side **VP2106 PMOS** saturation current sweep (10 V rail, 5.0–7.5 V gate ramp, grounded 10 Ω sense resistor), resolved BNC ground-clip shorting via differential channel math (V<sub>CH2</sub> − V<sub>CH1</sub>), fit 1,999 oscilloscope samples (`scope_19.csv`) in Python, and ran NGspice DC parameter sweeps.
+* **The Result:** Extracted **I<sub>S</sub> = 8.48 × 10⁻¹¹ A**, **n = 3.71**, and **R<sub>S</sub> = 0.76 Ω**, and verified 5.0 V physical LED currents of **9.80 mA** at 317 Ω (**−2.0% error** vs. 10 mA sim) and **102.0 mA** at 27.48 Ω (**+2.0% error** vs. 100 mA sim).
+* **What This Demonstrates:** Bench instrumentation debugging, MOSFET current-source design, empirical Python-to-SPICE semiconductor modeling, and ±2.0% hardware validation.
 """
       [params.projects.items.featured]
-        name = "Read Full Artifact 4 →"
-        link = "/posts/artifact-4-netlist-verification/"
+        name = "View I-V Fit & Artifact 4 →"
+        link = "/posts/lab4-led-characterization/"
+
+    [[params.projects.items]]
+      title = "Artifact 5: Single-Supply Light-Following Robot Filter — Amplitude, Offset & Supply Audit"
+      image = "/images/plot_artifact3_robot_transient.png"
+      badges = ["EC EN 340", "+4.50V / 0.00V Offset", "±0.50V Output Swing", "MCP6002 6.0V Supply Audit"]
+      content = """
+* **The Problem:** Condition a 1 kHz pulsed optical beacon (`I1 = 0.1 mA` peak → 100 mV peak across R<sub>1</sub> = 1 kΩ) for a single-supply light-following robot while verifying transient output amplitude, DC offset restoration, and physical op-amp/ADC voltage limits.
+* **My Contribution:** Designed an AC-coupled inverting stage (R<sub>5</sub> / R<sub>4</sub> = 50 MΩ / 10 MΩ → |A<sub>v</sub>| = 5.00 V/V) biased at +4.50 V via `R7`/`R8` (100 kΩ) with output restoration (`C2 = 1 µF`, `R9 = 1 MΩ`), and audited the 9.0 V schematic battery against physical lab IC datasheets.
+* **The Result:** Verified pre-`C2` swing of **+4.50 V ± 0.50 V (+4.00 V to +5.00 V)** and post-`C2` swing of **0.00 V ± 0.50 V (1.00 V<sub>pp</sub>)**, and documented that physical **MCP6002** hardware (V<sub>DD,max</sub> = 6.0 V) requires a regulated 5.0 V / 3.3 V supply, 50 kΩ / 10 kΩ impedance scaling, and virtual-ground ADC biasing.
+* **What This Demonstrates:** Single-supply transient waveform verification, DC restoration, and datasheet overvoltage/ADC clamp auditing.
+"""
+      [params.projects.items.featured]
+        name = "View Plots & Full Artifact 5 →"
+        link = "/posts/second-artifact/"
 
   [params.achievements]
     enable = false
@@ -365,16 +402,17 @@ Completed foundational mathematics, sciences, and general education degree requi
   [params.contact]
     enable = true
     title = "Contact & Connect"
-    content = "I am actively seeking Security Infrastructure Engineer, DevSecOps, and Data Center / Systems Engineering opportunities. Reach out via email (`wilmottlandon@gmail.com`) or phone (`(801) 546-3533`) to discuss my infrastructure automation, EC EN 340 circuit design work, or open engineering roles."
+    content = "I am actively seeking **Security Infrastructure Engineer**, **DevSecOps**, and **Data Center / Systems Engineering** opportunities. Reach out via email (`wilmottlandon@gmail.com`), phone (`(801) 546-3533`), or [LinkedIn](https://www.linkedin.com/in/landon-wilmott-1a92a61ba/) to discuss my infrastructure automation, hardware/PCB verification work, or open engineering roles."
     btnName = "Email wilmottlandon@gmail.com"
     btnLink = "mailto:wilmottlandon@gmail.com"
 
   [params.footer]
     [params.footer.recentPosts]
       path = "posts"
-      count = 5
+      count = 6
       title = "Artifacts & Homelab Projects"
       enable = true
       disableFeaturedImage = false
     [params.footer.socialNetworks]
       github = "https://github.com/landon-wilmott"
+      linkedin = "https://www.linkedin.com/in/landon-wilmott-1a92a61ba/"

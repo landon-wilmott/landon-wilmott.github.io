@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Oscilloscope &amp; Python Fit on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</title>
+		<link>http://localhost:1313/tags/oscilloscope--python-fit/</link>
+		<description>Recent content in Oscilloscope &amp; Python Fit on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/oscilloscope--python-fit/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4)</title>
+				<link>http://localhost:1313/posts/lab4-led-characterization/</link>
+				<pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/lab4-led-characterization/</guid>
+				<description>&lt;h2 id=&#34;the-problem&#34;&gt;The Problem&lt;/h2&gt;&#xA;&lt;p&gt;In &lt;strong&gt;EC EN 340 Lab 4 (Transmitter Board LED Characterization)&lt;/strong&gt;, we needed to build an accurate &lt;strong&gt;NGspice / QUCS diode macromodel (&lt;code&gt;Is&lt;/code&gt;, &lt;code&gt;N&lt;/code&gt;, &lt;code&gt;Rs&lt;/code&gt;)&lt;/strong&gt; for a physical transmitter LED across its full high-current operating range (&lt;strong&gt;0 mA to 150 mA&lt;/strong&gt;) and use that model to select current-limiting resistors (&lt;code&gt;R2&lt;/code&gt;) that deliver &lt;strong&gt;10 mA and 100 mA within 5% error&lt;/strong&gt; from a 5.0 V supply.&lt;/p&gt;&#xA;&lt;p&gt;Two immediate hardware challenges arose on the bench:&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

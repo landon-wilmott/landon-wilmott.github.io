@@ -1,14 +1,14 @@
 ---
 title: "EC EN 340 Engineering Portfolio & Resume Overview"
-date: 2026-11-09
+date: 2026-12-03
 draft: false
 author: "Landon Wilmott"
-description: "Complete EC EN 340 engineering portfolio for Landon Wilmott, featuring a professional introduction and target role, organized Table of Contents, four selected EC EN 340 artifacts, evidence of revision, a semester Design Journey note, and connection to the Aims of a BYU Education."
+description: "Complete EC EN 340 engineering portfolio for Landon Wilmott (BYU Computer Engineering, 3.88 GPA, Tau Beta Pi), featuring a professional introduction and target role, organized Table of Contents, five verified EC EN 340 simulation, breadboard, KiCad PCB, and semiconductor modeling artifacts, evidence of revision, Design Journey note, and BYU Aims alignment."
 tags:
   - "EC EN 340"
   - "Portfolio"
-  - "Computer Engineering"
-  - "Cybersecurity"
+  - "Tau Beta Pi"
+  - "KiCad PCB"
   - "BYU Aims"
 toc: true
 mathjax: true
@@ -18,9 +18,9 @@ mathjax: true
 
 **Target Role:** **Security Infrastructure Engineer / DevSecOps & Data Center Systems Engineer**
 
-I am **Landon Wilmott**, a Computer Engineering student at **Brigham Young University (GPA: 3.88)** with a minor in **Cybersecurity** (and an A.S. from Weber State University). Alongside my engineering coursework, I serve as **Endpoint Engineering and Security Manager** at **BYU Life Sciences IT**, where I directly manage and mentor a team of **8 student technicians** and track/remediate security vulnerabilities across **1,200+ endpoints** (after previously reducing vulnerability exposure by 20% across 200+ endpoints as an IT Specialist).
+I am **Landon Wilmott**, a Computer Engineering student at **Brigham Young University (GPA: 3.88)** with a minor in **Cybersecurity**, an inducted member of **Tau Beta Pi** (*The Engineering Honor Society*, Utah Beta Chapter), and an A.S. graduate from Weber State University. Alongside my engineering coursework, I serve as **Endpoint Engineering and Security Manager** at **BYU Life Sciences IT**, where I directly manage and mentor a team of **8 student technicians** and track/remediate security vulnerabilities across **1,200+ endpoints** (after previously reducing vulnerability exposure by 20% across 200+ endpoints as an IT Specialist).
 
-I hold **CompTIA A+, Network+, and Security+** certifications and maintain an enterprise-grade **[Proxmox VE & 3-Node K3s Kubernetes Homelab](/posts/homelab-infrastructure-iac/)** automated with **Ansible**, **CrowdSec Distributed IPS**, **Longhorn + Cloudflare R2** disaster recovery, and a **custom C++ health monitoring daemon**.
+I hold **CompTIA Security+, Network+, and A+** certifications and maintain an enterprise-grade **[Proxmox VE & 3-Node K3s Kubernetes Homelab](/posts/homelab-infrastructure-iac/)** automated with **Ansible**, **CrowdSec Distributed IPS**, **Longhorn + Cloudflare R2** disaster recovery, and a **custom C++ health monitoring daemon**.
 
 ---
 
@@ -28,105 +28,88 @@ I hold **CompTIA A+, Network+, and Security+** certifications and maintain an en
 
 1. [Professional Introduction & Target Role](#1-professional-introduction--target-role)
 2. [Organized Table of Contents](#2-organized-table-of-contents)
-3. [Selected EC EN 340 Artifacts (4 Artifacts)](#3-selected-ec-en-340-artifacts)
-   - [Artifact 1: Power Supply Rail Splitter & 3-Stage Ripple Decoupling Network](#artifact-1-power-supply-rail-splitter--3-stage-ripple-decoupling-network)
-   - [Artifact 2: Dual Op-Amp Cascaded Bandpass Noise Filter (1.25 kHz – 3.67 kHz)](#artifact-2-dual-op-amp-cascaded-bandpass-noise-filter-125-khz--367-khz)
-   - [Artifact 3: Single-Supply Light-Following Robot Filter & Virtual Ground Biasing](#artifact-3-single-supply-light-following-robot-filter--virtual-ground-biasing)
-   - [Artifact 4: NGspice Netlist Verification, Capacitor Grounding Audit & Multi-Pole Revision](#artifact-4-ngspice-netlist-verification-capacitor-grounding-audit--multi-pole-revision)
+3. [Selected EC EN 340 Artifacts (5 Verified Artifacts)](#3-selected-ec-en-340-artifacts)
+   - [Artifact 1: Power Supply Rail Splitter & Numerical 1481 Hz Ripple Decoupling (SPICE to PCB)](#artifact-1-power-supply-rail-splitter--numerical-1481-hz-ripple-decoupling-spice-to-pcb)
+   - [Artifact 2: Dual Op-Amp Optical Receiver — Loading, 1 MHz GBW, 40 nA/1 pA SNR & Flatness](#artifact-2-dual-op-amp-optical-receiver--loading-1-mhz-gbw-40-na1-pa-snr--flatness)
+   - [Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB & 40-ft Laser Tag Passoff (Lab 3)](#artifact-3-beforeafter-filter-revision-two-sided-kicad-pcb--40-ft-laser-tag-passoff-lab-3)
+   - [Artifact 4: Experimental LED Characterization, PMOS Current Sweep & SPICE Parameter Extraction (Lab 4)](#artifact-4-experimental-led-characterization-pmos-current-sweep--spice-parameter-extraction-lab-4)
+   - [Artifact 5: Single-Supply Light-Following Robot Filter — Amplitude, Offset & Supply Limit Audit](#artifact-5-single-supply-light-following-robot-filter--amplitude-offset--supply-limit-audit)
 4. [Evidence of Revision Based on Feedback](#4-evidence-of-revision-based-on-feedback)
 5. [Design Journey Note: Start of Semester vs. Now](#5-design-journey-note-start-of-semester-vs-now)
-6. [Connection to BYU Aims (aims.byu.edu)](#6-connection-to-byu-aims)
+6. [Connection to BYU Aims](#6-connection-to-byu-aims)
 7. [Security & K3s Homelab Architecture (Proxmox, Ansible & CrowdSec)](/posts/homelab-infrastructure-iac/)
 
 ---
 
 ## 3. Selected EC EN 340 Artifacts
 
-Below are four selected engineering artifacts from **EC EN 340 (Electronic Circuit Design 1)**, each structured to highlight **The Problem**, **My Contribution**, **The Result**, and **What This Artifact Demonstrates**.
+### Artifact 1: Power Supply Rail Splitter & Numerical 1481 Hz Ripple Decoupling (SPICE to PCB)
+* **Full Write-Up:** [Open Artifact 1 →](/posts/artifact-1-rail-splitter/)
+* **The Problem:** Suppress a 30.0 mV peak (1481 Hz) in-band digital ripple on a single 3.3 V rail while maintaining &gt; 0.5 V photodiode reverse bias and stable split rails.
+* **My Contribution:** Verified a 3-stage 10 Ω / 159 µF RC power filter + 1 mF ‖ 1 µF rail bypasses in NGspice, and lowered `R2, R3` from 100 kΩ to 100 Ω (Z<sub>th</sub> = 50 Ω) on our final KiCad PCB.
+* **The Result:** Attenuated 1481 Hz ripple from **30.00 mV → 2.00 mV → 133.8 µV → 1.44 µV peak (−86.4 dB)**, held **0.80 V photodiode reverse bias** (V(in)<sub>DC</sub> = 2.50 V), and delivered stable ±1.63 V (`M1.cir`) and ±1.50 V (PCB) rails.
+
+![Artifact 1 NGspice AC and Transient Ripple Verification](/images/plot_artifact1_ripple.png)
 
 ---
 
-### Artifact 1: Power Supply Rail Splitter & 3-Stage Ripple Decoupling Network
+### Artifact 2: Dual Op-Amp Optical Receiver — Loading, 1 MHz GBW, 40 nA/1 pA SNR & Flatness
+* **Full Write-Up:** [Open Artifact 2 →](/posts/spice-simulation-lab/)
+* **The Problem:** Amplify a 40 nA player signal (v<sub>in</sub> = 0.20 mV<sub>pp</sub>) across 1250–3636 Hz using ≤ 2 op-amps while rejecting 1 mA DC sunlight and 400 nA (100 Hz / 20 kHz) optical noise—accounting for passive RC loading and MCP6002 1 MHz GBW.
+* **My Contribution:** Quantified input HPF loading (**−20.1 dB**), output LPF loading (**−3.2 dB**), and 1 MHz GBW roll-off (84.4 dB small-signal / 74.4 dB in `M1.cir` rather than naive 120 dB), and reconciled `Is = 1 pA` (Test 1 noise setting) with `Is = 40 nA`.
+* **The Result:** Verified **V<sub>s</sub> = 1.054 V<sub>pp</sub>** (2000 Hz), **V<sub>n</sub> = 0.296 V<sub>pp</sub>** (`Is = 1 pA`), **V<sub>s</sub> − V<sub>n</sub> = 0.758 V<sub>pp</sub>** (3.8× spec, unclipped inside ±1.63 V), and 9-frequency flatness **0.655 &lt; 0.707**.
 
-* **Standalone Write-Up:** [Open Artifact 1 Full Page →](/posts/artifact-1-rail-splitter/)
-* **The Problem:** Our optical receiver circuit was powered by a single $3.3\text{V}$ DC supply (`V1`) contaminated with a $30\text{mV}$ AC ripple at $1481\text{Hz}$—directly inside our $1250\text{Hz}\text{–}3666\text{Hz}$ passband—while the operational amplifiers required clean, symmetric $+1.65\text{V}$ (`vp`) and $-1.65\text{V}$ (`vn`) dual rails.
-* **My Contribution:** I designed a 3-stage cascaded RC low-pass decoupling filter ($R_{24}, R_{11}, R_4 = 10\ \Omega$ and $C_{22}, C_9 = 159\ \mu\text{F}$, with stage corner frequency $f_c \approx 100\text{Hz}$) feeding a matched $100\text{k}\Omega$ voltage divider ($R_2, R_3$). To establish symmetric bipolar rails, I placed the system reference ground (`0V`) directly between $R_2$ and $R_3$ and added parallel multi-decade bypass capacitors ($1\text{mF}$ bulk + $1\ \mu\text{F}$ high-frequency) on both rails.
-* **The Result:** Produced stable **$v_p = +1.65\text{V}$** and **$v_n = -1.65\text{V}$** supply rails while heavily attenuating the $1481\text{Hz}$ power-line ripple before it could modulate the high-gain amplifier stages.
-* **What This Artifact Demonstrates:** Power integrity engineering, virtual ground synthesis, multi-decade capacitor bypassing, and constraint-driven SPICE modeling.
-
-![Artifact 1 Schematic: Rail Splitter and Ripple Filter](/images/artifact1_rail_splitter.png)
+![Artifact 2 NGspice Bode and Official M1.cir Sweep](/images/plot_artifact2_bode_transient.png)
 
 ---
 
-### Artifact 2: Dual Op-Amp Cascaded Bandpass Noise Filter (1.25 kHz – 3.67 kHz)
+### Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB & 40-ft Laser Tag Passoff (Lab 3)
+* **Full Write-Up:** [Open Artifact 3 →](/posts/artifact-4-netlist-verification/)
+* **The Problem:** Eliminate ±1.63 V rail clipping in SPICE, resolve breadboard passive-RC noise pickup and upper-band droop (0.655), and integrate both the optical receiver and a 70 mA CAT4104 transmitter onto a custom two-sided PCB.
+* **My Contribution:** Verified the Before/After SPICE upgrade (−40.8 dB @ 100 Hz), redesigned the hardware into an asymmetric 2-stage active MCP6002 filter (`1.01–10.6 kHz` 60 dB + `1.12–5.31 kHz` 46 dB), and laid out/soldered/verified the two-sided KiCad PCB.
+* **The Result:** Improved flatness to **0.121 on breadboard (400.5 mV net, 8.0 / 8.0)** and achieved **8.0 / 8.0 + Leaderboard Bonus on our final PCB at 40 ft**: **308.0 mV net signal** (9.3× spec), **0.332 flatness**, and **81.0 mV (193.0 mV<sub>pp</sub> TD) transmitter peak** (`+6.8%` over breadboard).
 
-* **Standalone Write-Up:** [Open Artifact 2 Full Page →](/posts/spice-simulation-lab/)
-* **The Problem:** Using a maximum of two operational amplifiers, isolate an ultra-weak $1\text{pA}$ ($2000\text{Hz}$) photodiode signal (`Is`) from a $1\text{mA}$ DC offset (`In1`), two $400\text{nA}$ photodiode noise sources at $100\text{Hz}$ (`In2`) and $20\text{kHz}$ (`In3`), and a $1481\text{Hz}$ power supply ripple so that only the **$1250\text{Hz}\text{–}3666\text{Hz}$** target band passes through.
-* **My Contribution:** I designed a hybrid passive-active bandpass chain with lower corner frequency $f_L = 1000\text{Hz}$ and upper corner frequency $f_H = 10\text{kHz}$. This combined a 3-stage passive RC high-pass input filter ($C = 15\text{nF}, R = 10.6\text{k}\Omega$), two cascaded inverting active bandpass op-amps ($R_{in} = 1\text{k}\Omega, C_{in} = 159\text{nF}, R_f = 1\text{M}\Omega, C_f = 15.9\text{pF}$ providing $60\text{dB}$ gain per stage / $120\text{dB}$ total), and a 3-stage passive RC low-pass output filter ($R = 1.6\text{k}\Omega, C = 10\text{nF}$).
-* **The Result:** Cleanly extracted and amplified the $1250\text{Hz}\text{–}3666\text{Hz}$ signal window with $120\text{dB}$ mid-band gain while sharply attenuating DC, $100\text{Hz}$, and $20\text{kHz}$ interference without saturating the op-amp outputs.
-* **What This Artifact Demonstrates:** Multi-pole active/passive filter synthesis, Bode corner-frequency design, high-gain amplifier staging, and signal-to-noise optimization.
-
-![Artifact 2 Schematic: Cascaded Bandpass Filter Chain](/images/artifact2_bandpass_chain.png)
+![Final PCB Receiver 40-ft FFT Spectrum](/images/lab3_pcb_receiver_fft_40ft.png)
 
 ---
 
-### Artifact 3: Single-Supply Light-Following Robot Filter & Virtual Ground Biasing
+### Artifact 4: Experimental LED Characterization, PMOS Current Sweep & SPICE Parameter Extraction (Lab 4)
+* **Full Write-Up:** [Open Artifact 4 →](/posts/lab4-led-characterization/)
+* **The Problem:** Sweep a transmitter LED from 0 mA to 150 mA, resolve oscilloscope BNC ground-clip shorts, extract non-ideal SPICE parameters (`Is, N, Rs`), and verify 10 mA and 100 mA operating points within &lt; 5% error at 5.0 V.
+* **My Contribution:** Built a high-side VP2106 PMOS saturation sweep (10 V supply, 5.0–7.5 V gate ramp, 10 Ω grounded sense resistor), applied differential scope math (V<sub>CH2</sub> − V<sub>CH1</sub>), fit 1,999 oscilloscope samples (`scope_19.csv`) in Python, and ran NGspice DC parameter sweeps.
+* **The Result:** Extracted **I<sub>S</sub> = 8.48 × 10⁻¹¹ A**, **n = 3.71**, **R<sub>S</sub> = 0.76 Ω**, and verified physical 5.0 V LED currents of **9.80 mA (−2.0% error)** and **102.0 mA (+2.0% error)**.
 
-* **Standalone Write-Up:** [Open Artifact 3 Full Page →](/posts/second-artifact/)
-* **The Problem:** Process a $1\text{kHz}$ pulsed optical signal (`I1 = 0.1 mA`) for a light-following robot operating from a single $9\text{V}$ battery (`V1 = 9V`) and $0\text{V}$ ground, while rejecting steady-state ambient room lighting that would otherwise saturate or clip the signal against the $0\text{V}$ rail.
-* **My Contribution:** I designed an AC-coupled inverting op-amp stage ($R_4 = 10\text{M}\Omega, R_5 = 50\text{M}\Omega$, voltage gain $|A_v| = 5\text{ V/V}$) where the op-amp rails sit at $9\text{V}$ and $0\text{V}$ while a matched $100\text{k}\Omega$ divider ($R_7, R_8$) biases the non-inverting input (`+`) to a $+4.5\text{V}$ virtual ground. I paired this with input ($C_1 = 1\ \mu\text{F}$) and output ($C_2 = 1\ \mu\text{F}, R_9 = 1\text{M}\Omega$) AC-coupling networks.
-* **The Result:** Enabled full symmetric AC signal swing centered at $+4.5\text{V}$ inside the op-amp without rail clipping, and delivered a clean, $0\text{V}$-referenced output signal (`out`) completely free of ambient DC room-light interference.
-* **What This Artifact Demonstrates:** Single-supply op-amp biasing, DC blocking / AC restoration, high-impedance optical sensor conditioning, and practical robotics hardware design.
-
-![Artifact 3 Schematic: Single-Supply Light Following Robot Filter](/images/NGspice_project_2.png)
+![Lab 4 Experimental Time-Varying Sweep and Non-Linear I-V Fit](/images/plot_lab4_led_characterization.png)
 
 ---
 
-### Artifact 4: NGspice Netlist Verification, Capacitor Grounding Audit & Multi-Pole Revision
+### Artifact 5: Single-Supply Light-Following Robot Filter — Amplitude, Offset & Supply Limit Audit
+* **Full Write-Up:** [Open Artifact 5 →](/posts/second-artifact/)
+* **The Problem:** Condition a 1 kHz (0.1 mA → 100 mV peak) optical beacon on a single-supply robot while verifying transient amplitudes, DC offsets, and IC supply/ADC voltage limits.
+* **My Contribution:** Simulated the +4.50 V virtual-ground inverting stage (\|A<sub>v</sub>\| = 5.00 V/V) and post-`C2` restoration network in NGspice and audited the 9.0 V battery against MCP6002 and ADC limits.
+* **The Result:** Verified pre-`C2` swing of **+4.50 V ± 0.50 V** and post-`C2` swing of **0.00 V ± 0.50 V**, and documented required 5.0 V / 3.3 V regulation for the **MCP6002 (6.0 V max)** plus virtual-ground ADC biasing.
 
-* **Standalone Write-Up:** [Open Artifact 4 Full Page →](/posts/artifact-4-netlist-verification/)
-* **The Problem:** Early iterations of the optical receiver netlist and schematic risked shunting AC signals or locking op-amp rails due to mis-grounded coupling capacitors (`C6`/`C7` and `C23`/`C24`) and strict requirements to preserve starter components (`V1`, `I1`, and `R1`) without modification.
-* **My Contribution:** I performed a comprehensive node-by-node audit between the schematic and NGspice netlist—confirming that all series coupling capacitors were routed inline without grounding them, verifying that shunt bypass/low-pass capacitors terminated properly at ground (`0`), and upgrading single-pole sections into 3-stage RC cascades based on simulation diagnostics.
-* **The Result:** Eliminated schematic-to-netlist topology discrepancies, achieved steep 4th-order roll-off on both sides of the passband, and produced a verified netlist that passed all Milestone 1 simulation benchmarks.
-* **What This Artifact Demonstrates:** Systematic hardware/simulation troubleshooting, SPICE netlist fluency, strict interface compliance, and feedback-driven iterative engineering.
-
-![Artifact 4 Schematic: Complete Verified System Topology](/images/NGspice_M1_screenshot.png)
+![Single-Supply Robot Filter Transient Waveforms and Supply Limit Verification](/images/plot_artifact3_robot_transient.png)
 
 ---
 
 ## 4. Evidence of Revision Based on Feedback
 
-This portfolio and the underlying circuit designs incorporate direct revisions from instructor, TA, and peer feedback:
-
-1. **Portfolio Structure, Target Role & Navigation Revision:**
-   * *Before:* My initial Hugo site used a minimal blog list with only two visible posts, lacked an explicit target role banner and table of contents, and used inconsistent section headings (such as *"Context"* and *"Procedure"*).
-   * *After (Revised):* I adapted the portfolio into a structured engineering resume & showcase featuring an explicit **Target Role (Security Infrastructure & Data Center Hardware Engineer)**, a sticky navigation bar and **Organized Table of Contents**, and four complete EC EN 340 artifacts standardized around **The Problem**, **My Contribution**, **The Result**, and **What This Artifact Demonstrates**.
-2. **Restoring & Expanding Overwritten Netlist Artifact (`commit 7b2ba54` → Artifact 1 & Artifact 4):**
-   * *Before:* My earlier SPICE netlist write-up (*"EC EN 340 Artifact 2: SPICE Circuit Simulation"*, explaining the $v_p = +1.65\text{V} / v_n = -1.65\text{V}$ ground placement between `R2` and `R3` and proper routing of `C6` and `C7`) had been overwritten when `second-artifact.md` was replaced with the Light-Following Robot Filter.
-   * *After (Revised):* I recovered that technical analysis from version control and expanded it into **Artifact 1** (Rail Splitter & Ripple Decoupling) and **Artifact 4** (Netlist Verification & Capacitor Routing Audit), complete with cropped and full-system schematics.
-3. **Technical Circuit Revisions in NGspice:**
-   * Added the 3-stage $10\ \Omega / 159\ \mu\text{F}$ RC ripple filter ahead of the `R2`/`R3` rail splitter to suppress the $1481\text{Hz}$ supply ripple.
-   * Expanded the input high-pass and output low-pass filters into 3-stage passive RC cascades ($15\text{nF}/10.6\text{k}\Omega$ and $1.6\text{k}\Omega/10\text{nF}$) to sharpen out-of-band noise rejection at $100\text{Hz}$ and $20\text{kHz}$.
-   * Added the output AC-coupling restoration network ($C_2 = 1\ \mu\text{F}, R_9 = 1\text{M}\Omega$) on the $9\text{V}$ single-supply robot filter so the output swings around $0\text{V}$ instead of riding on $+4.5\text{V}$ DC.
+1. **Quantitative Loading, GBW, Ripple & 40 nA / 1 pA Reconciliation:** Replaced idealized 120 dB resistor-ratio claims with NGspice Bode/transient plots accounting for passive loading (−20.1 dB HPF, −3.2 dB LPF) and MCP6002 1 MHz GBW (84.4 dB small-signal / 74.4 dB `M1.cir`), tabulated stage-by-stage 1481 Hz rail ripple (30.0 mV → 1.44 µV, −86.4 dB), and reconciled `Is = 1 pA` (Test 1 noise setting, V<sub>n</sub> = 0.296 V<sub>pp</sub>) with `Is = 40 nA` (V<sub>s</sub> = 1.054 V<sub>pp</sub>, V<sub>s</sub> − V<sub>n</sub> = 0.758 V<sub>pp</sub>, flatness 0.655).
+2. **Hardware Topology Revision (Breadboard & Final KiCad PCB):** Documented our M1 → M2A → M4A redesign eliminating the 6 noise-pickup passive RC stages in favor of a pure 2-stage active MCP6002 bandpass filter + 100 Ω `Vgnd` divider (308.0 mV 40-ft PCB net signal, 0.332 flatness, 81.0 mV CAT4104 Tx passoff).
+3. **Experimental Lab 4 Modeling & Single-Supply Limit Audit:** Added Lab 4 PMOS LED characterization (±2.0% error) and verified the Light-Following Robot's transient offsets and MCP6002 6.0 V supply limits.
 
 ---
 
 ## 5. Design Journey Note: Start of Semester vs. Now
 
-> **What I can now do that I could not do at the beginning of the semester:**
-
-At the beginning of the semester in **EC EN 340**, I could solve basic textbook resistor networks and ideal op-amp equations on paper, but I could not design a multi-stage analog front-end that survived real-world physical imperfections like single-supply rail limits, power-line ripple, and overwhelming ambient optical interference.
-
-**Specifically, I can now:**
-1. **Design Multi-Stage Active & Passive Bandpass Filters to Exact Specifications:** I can calculate RC pole and zero frequencies ($f_c = \frac{1}{2\pi RC}$), cascade multiple passive and active stages, and distribute $120\text{dB}$ of gain across dual op-amps to recover a $1\text{pA}$ signal inside a strict $1250\text{Hz}\text{–}3666\text{Hz}$ window while rejecting interferences $10^6\times$ larger.
-2. **Engineer Single-Supply Virtual Grounds & Power Integrity Networks:** Rather than relying on ideal $\pm V_{CC}$ bench supplies, I can bias single-supply op-amps ($9\text{V}$ or $3.3\text{V}$) to a stable mid-rail virtual ground ($+4.5\text{V}$ or $\pm 1.65\text{V}$), decouple noisy power rails with multi-stage RC filters and dual-decade bypass capacitors, and AC-couple inputs and outputs to prevent rail clipping.
-3. **Debug & Verify Complex Topologies in NGspice Before Building Hardware:** I can translate schematic constraints into SPICE netlists, diagnose subtle node-grounding bugs, and use simulation data to iteratively refine a circuit before committing to a physical breadboard or PCB.
+At the beginning of EC EN 340, I solved idealized KVL/KCL equations on paper and had never designed a PCB or extracted SPICE device models from bench data. **I can now:**
+1. **Design, Route & Verify Custom Two-Sided PCBs in KiCad:** Take an optical receiver and LED driver from NGspice to breadboard to a soldered two-sided PCB verified at 40 feet using 100 kHz FFT analysis.
+2. **Account for Loading, Op-Amp GBW, Diode R<sub>S</sub> & Datasheet Limits:** Model real non-idealities in SPICE and Python, achieving ±2.0% hardware prediction accuracy.
 
 ---
 
 ## 6. Connection to BYU Aims
 
-My engineering work in **EC EN 340** and my broader preparation as a **Computer Engineering & Cybersecurity** student directly connect to the **[Aims of a BYU Education (https://aims.byu.edu/)](https://aims.byu.edu/)**:
-
-* **[Intellectually Enlarging](https://aims.byu.edu/):** BYU emphasizes uniting rigorous academic theory with practical competence. In EC EN 340, bridging mathematical transfer functions and Bode plots with real-world non-idealities—such as filtering out a $1481\text{Hz}$ power-supply ripple or preventing single-supply op-amp saturation—taught me how to think across levels of abstraction. As a future **Security Infrastructure Engineer**, this ability to connect physical-layer hardware realities (power integrity, signal noise, hardware diagnostics) with higher-level network virtualization and security architecture is essential.
-* **[Lifelong Learning and Service](https://aims.byu.edu/) & [Character Building](https://aims.byu.edu/):** Engineering is ultimately a stewardship of trust. Whether I am mentoring and supervising student IT technicians on campus, methodically auditing an NGspice netlist so a circuit operates safely and reliably, or securing enterprise server infrastructure using principles from my CompTIA Security+ and Network+ training, I strive to practice disciplined verification, continuous learning, and dependable service to others.
+* **[Intellectually Enlarging](https://aims.byu.edu/):** Uniting frequency-domain and semiconductor theory with physical non-idealities—passive loading, 1 MHz GBW, 1481 Hz supply ripple, probe ground loops, and custom PCB fabrication—taught me to ground every claim in measured evidence.
+* **[Lifelong Learning and Service](https://aims.byu.edu/) & [Character Building](https://aims.byu.edu/):** Reflected in **Tau Beta Pi's** motto (*"Integrity and Excellence in Engineering"*), whether mentoring 8 student technicians at BYU Life Sciences IT, revising an analysis when data shows 74.4–84.4 dB rather than an idealized 120 dB, or hardening server infrastructure, intellectual honesty and rigorous verification define trustworthy engineering stewardship.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>FFT &amp; Optical Passoff on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</title>
+		<link>http://localhost:1313/tags/fft--optical-passoff/</link>
+		<description>Recent content in FFT &amp; Optical Passoff on Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/fft--optical-passoff/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB &amp; 40-ft Laser Tag Passoff (Lab 3)</title>
+				<link>http://localhost:1313/posts/artifact-4-netlist-verification/</link>
+				<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/artifact-4-netlist-verification/</guid>
+				<description>&lt;h2 id=&#34;the-problem&#34;&gt;The Problem&lt;/h2&gt;&#xA;&lt;p&gt;Simulating a circuit in SPICE is only the first step; delivering a physical &lt;strong&gt;3.3 V Laser Tag Analog Interface PCB&lt;/strong&gt; for &lt;strong&gt;EC EN 390&lt;/strong&gt; integration required solving three successive engineering challenges across &lt;strong&gt;Milestones 1, 2, 3, and 4&lt;/strong&gt;:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;SPICE Netlist Revision (M1):&lt;/strong&gt; Early SPICE drafts suffered first from a mis-grounded series coupling capacitor (&lt;code&gt;C23&lt;/code&gt; tied to &lt;code&gt;0V&lt;/code&gt;) and second from a 1-stage passive RC topology whose weak out-of-band roll-off allowed 400 nA interferers (100 Hz and 20 kHz) to clip the ±1.63 V op-amp rails.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Breadboard Noise-Antenna &amp;amp; Droop Problem (M1 → M2A):&lt;/strong&gt; When we built our passing M1 topology (with 6 passive RC stages flanking the two op-amps) on a physical solderless breadboard and drove it through a 100:1 input divider (10 mV → 0.10 mV), &lt;strong&gt;the high-impedance passive RC nodes acted as antennas for ambient bench noise&lt;/strong&gt; while causing 39.6% upper-band droop (0.655 flatness).&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Custom Two-Sided PCB Integration &amp;amp; 40-ft Optical Passoff (M3 → M4A/M4B):&lt;/strong&gt; We had to integrate both the dual-op-amp optical receiver and a &lt;strong&gt;70 mA CAT4104 IR LED transmitter&lt;/strong&gt; onto a compact two-sided KiCad PCB, adapt to physical footprint/drill mismatches during soldering, and pass live 40-foot optical range testing.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;my-contribution&#34;&gt;My Contribution&lt;/h2&gt;&#xA;&lt;p&gt;Working with my lab partner (Libbie Allen), I helped drive the end-to-end verification, hardware redesign, KiCad PCB layout, assembly, and 100 kHz oscilloscope/FFT characterization:&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

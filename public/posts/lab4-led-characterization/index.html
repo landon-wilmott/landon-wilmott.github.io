@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta http-equiv="Accept-CH" content="DPR, Viewport-Width, Width">
+<link rel="icon" href="/fav.png" type="image/gif">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      media="print" onload="this.media='all'" />
+<noscript>
+  <link
+          href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+          rel="stylesheet">
+</noscript>
+
+
+<link rel="stylesheet" href="/css/font.css" media="all">
+
+
+
+<meta property="og:url" content="http://localhost:1313/posts/lab4-led-characterization/">
+	<meta property="og:site_name" content="Landon Wilmott | Security Infrastructure & Computer Engineering Portfolio">
+	<meta property="og:title" content="Artifact 4: Experimental LED Characterization, PMOS Current Sweep & SPICE Parameter Extraction (Lab 4)">
+	<meta property="og:description" content="Characterizing a physical LED from 0 to 150 mA using a VP2106 PMOS saturation current source, resolving oscilloscope shared-ground probe shorts, extracting Shockley&#43;Rs SPICE parameters (Is = 8.48e-11 A, n = 3.71, Rs = 0.76 Ω) across 1,999 samples, and verifying 10 mA and 100 mA operating points within ±2.0%.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-11-19T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-19T00:00:00+00:00">
+		<meta property="article:tag" content="EC en 340">
+		<meta property="article:tag" content="Semiconductor Modeling">
+		<meta property="article:tag" content="PMOS Current Source">
+		<meta property="article:tag" content="Oscilloscope & Python Fit">
+		<meta property="article:tag" content="Hardware Verification">
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Artifact 4: Experimental LED Characterization, PMOS Current Sweep & SPICE Parameter Extraction (Lab 4)">
+	<meta name="twitter:description" content="Characterizing a physical LED from 0 to 150 mA using a VP2106 PMOS saturation current source, resolving oscilloscope shared-ground probe shorts, extracting Shockley&#43;Rs SPICE parameters (Is = 8.48e-11 A, n = 3.71, Rs = 0.76 Ω) across 1,999 samples, and verifying 10 mA and 100 mA operating points within ±2.0%.">
+
+
+
+
+
+<link rel="stylesheet" href="/bootstrap-5/css/bootstrap.min.css" media="all"><link rel="stylesheet" href="/css/header.css" media="all">
+<link rel="stylesheet" href="/css/language-switcher.css" media="all">
+<link rel="stylesheet" href="/css/footer.css" media="all">
+
+
+<link rel="stylesheet" href="/css/theme.css" media="all">
+
+<style>
+    :root {
+        --text-color: #343a40;
+        --text-secondary-color: #6c757d;
+        --text-link-color: #007bff;
+        --background-color: #eaedf0;
+        --secondary-background-color: #64ffda1a;
+        --primary-color: #007bff;
+        --secondary-color: #f8f9fa;
+
+         
+        --text-color-dark: #e4e6eb;
+        --text-secondary-color-dark: #b0b3b8;
+        --text-link-color-dark: #ffffff;
+        --background-color-dark: #18191a;
+        --secondary-background-color-dark: #212529;
+        --primary-color-dark: #ffffff;
+        --secondary-color-dark: #212529;
+    }
+    body {
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    html {
+        background-color: var(--background-color) !important;
+    }
+
+    body::-webkit-scrollbar {
+        height: 0px;
+        width: 8px;
+        background-color: var(--background-color);
+    }
+
+    ::-webkit-scrollbar-track {
+        border-radius: 1rem;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 1rem;
+        background: #b0b0b0;
+        outline: 1px solid var(--background-color);
+    }
+
+    #search-content::-webkit-scrollbar {
+        width: .5em;
+        height: .1em;
+        background-color: var(--background-color);
+    }
+</style>
+
+
+
+<meta name="description" content="Characterizing a physical LED from 0 to 150 mA using a VP2106 PMOS saturation current source, resolving oscilloscope shared-ground probe shorts, extracting Shockley&#43;Rs SPICE parameters (Is = 8.48e-11 A, n = 3.71, Rs = 0.76 Ω) across 1,999 samples, and verifying 10 mA and 100 mA operating points within ±2.0%.">
+<link rel="stylesheet" href="/css/single.css">
+
+
+<script defer src="/fontawesome-6/all-6.4.2.js"></script>
+
+
+  
+  
+
+  <title>
+Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4) | Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio
+
+  </title>
+</head>
+
+<body class="light">
+  
+  
+<script>
+    let localStorageValue = localStorage.getItem("pref-theme");
+    let mediaQuery = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    switch (localStorageValue) {
+        case "dark":
+            document.documentElement.classList.add('dark');
+            document.body.classList.add('dark');
+            break;
+        case "light":
+            document.body.classList.remove('dark');
+            document.documentElement.classList.remove('dark');
+            break;
+        default:
+            if (mediaQuery) {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            }
+            break;
+    }
+</script>
+
+
+
+
+<script>
+    var prevScrollPos = window.pageYOffset;
+    window.addEventListener("scroll", function showHeaderOnScroll() {
+        let profileHeaderElem = document.getElementById("profileHeader");
+        let currentScrollPos = window.pageYOffset;
+        let resetHeaderStyle = false;
+        let showNavBarOnScrollUp =  false ;
+        let showNavBar = showNavBarOnScrollUp ? prevScrollPos > currentScrollPos : currentScrollPos > 0;
+        if (showNavBar) {
+            profileHeaderElem.classList.add("showHeaderOnTop");
+        } else {
+            resetHeaderStyle = true;
+        }
+        if(currentScrollPos === 0) {
+            resetHeaderStyle = true;
+        }
+        if(resetHeaderStyle) {
+            profileHeaderElem.classList.remove("showHeaderOnTop");
+        }
+        prevScrollPos = currentScrollPos;
+    });
+</script>
+
+
+
+<header id="profileHeader">
+    <nav class="pt-3 navbar navbar-expand-lg animate">
+        <div class="container-fluid mx-xs-2 mx-sm-5 mx-md-5 mx-lg-5">
+            
+            <a class="navbar-brand primary-font text-wrap" href="/">
+                
+                <img src="/fav.png" width="30" height="30"
+                    class="d-inline-block align-top">
+                Landon Wilmott
+                
+            </a>
+
+            
+                <div>
+                    <input id="search" autocomplete="off" class="form-control mr-sm-2 d-none d-md-block" placeholder='Search...'
+                        aria-label="Search" oninput="searchOnChange(event)">
+                </div>
+            
+
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <svg aria-hidden="true" height="24" viewBox="0 0 16 16" version="1.1" width="24" data-view-component="true">
+                    <path fill-rule="evenodd" d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"></path>
+                </svg>
+            </button>
+
+            
+            <div class="collapse navbar-collapse text-wrap primary-font" id="navbarContent">
+                <ul class="navbar-nav ms-auto text-center">
+                    
+                        <li class="nav-item navbar-text d-block d-md-none">
+                            <div class="nav-link">
+                                <input id="search" autocomplete="off" class="form-control mr-sm-2" placeholder='Search...' aria-label="Search" oninput="searchOnChange(event)">
+                            </div>
+                        </li>
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#about" title="Professional Introduction &amp; Target Role">
+                            
+                            About
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#experience" title="Professional &amp; Leadership Experience">
+                            
+                            Experience
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#education" title="Education, Honors &amp; Certifications">
+                            
+                            Education
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#homelab" title="Security &amp; K3s Homelab Architecture">
+                            
+                            Homelab
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text dropdown">
+                        <a class="nav-link dropdown-toggle" href="" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Table of Contents">
+                            Table of Contents
+                        </a>
+                        <div class="dropdown-menu shadow-lg rounded" aria-labelledby="navbarDropdown">
+                            
+                            <a class="dropdown-item text-center nav-link" href="/#about"
+                                title="">
+                                1. Introduction &amp; Target Role
+                            </a>
+                            
+                            <a class="dropdown-item text-center nav-link" href="/#experience"
+                                title="">
+                                2. Experience, Honors &amp; Education
+                            </a>
+                            
+                            <a class="dropdown-item text-center nav-link" href="/posts/homelab-infrastructure-iac/"
+                                title="">
+                                3. Security &amp; K3s Homelab (IaC)
+                            </a>
+                            
+                            <a class="dropdown-item text-center nav-link" href="/#projects"
+                                title="">
+                                4. EC EN 340 Artifacts (All 5)
+                            </a>
+                            
+                            <a class="dropdown-item text-center nav-link" href="/#design-journey"
+                                title="">
+                                5. Revisions &amp; Design Journey
+                            </a>
+                            
+                            <a class="dropdown-item text-center nav-link" href="/#byu-aims"
+                                title="">
+                                6. BYU Aims Connection
+                            </a>
+                            
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="/#contact" title="Contact &amp; Connect">
+                            
+                            Contact
+                        </a>
+                    </li>
+                    
+                    
+
+                    <li class="nav-item navbar-text">
+                        
+                        <div class="text-center">
+                            <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                                <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                                <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </li>
+                    
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+<div id="content">
+<section id="single">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-12 col-lg-9">
+        <div class="pr-lg-4">
+          <div class="title mb-5">
+            <h1 class="text-center mb-4">Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4)</h1>
+            <div class="text-center">
+              
+                Landon Wilmott
+                <small>|</small>
+              
+              Nov 19, 2026
+
+              
+              <span id="readingTime">
+                min read
+              </span>
+              
+            </div>
+          </div>
+          
+          <div class="featured-image">
+            <img class="img-fluid mx-auto d-block" src="/images/plot_lab4_led_characterization.png" alt="Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4)">
+          </div>
+          
+          <article class="page-content  p-2">
+          <h2 id="the-problem">The Problem</h2>
+<p>In <strong>EC EN 340 Lab 4 (Transmitter Board LED Characterization)</strong>, we needed to build an accurate <strong>NGspice / QUCS diode macromodel (<code>Is</code>, <code>N</code>, <code>Rs</code>)</strong> for a physical transmitter LED across its full high-current operating range (<strong>0 mA to 150 mA</strong>) and use that model to select current-limiting resistors (<code>R2</code>) that deliver <strong>10 mA and 100 mA within 5% error</strong> from a 5.0 V supply.</p>
+<p>Two immediate hardware challenges arose on the bench:</p>
+<ol>
+<li><strong>Insufficient Function Generator Drive Current:</strong> A standard bench waveform generator cannot source 150 mA directly without internal 50 Ω output droop, and testing with fixed series resistors alone prevented sweeping a dense continuous I–V curve.</li>
+<li><strong>Oscilloscope Shared-Ground Probe Short:</strong> Because an oscilloscope measures voltage rather than current, we needed two simultaneous voltage measurements to obtain both V<sub>LED</sub> and I<sub>LED</sub> across a 10 Ω sense resistor—where misplacing a probe ground clip immediately shorts the circuit through the chassis ground.</li>
+</ol>
+<h2 id="my-contribution">My Contribution</h2>
+<p>Collaborating with my lab team (Libbie Allen and Devin), I helped construct the high-current MOSFET sweep testbench, debug our oscilloscope grounding topology, fit the non-linear diode model in Python, and validate the predicted resistor values on physical hardware:</p>
+<ol>
+<li><strong>High-Side VP2106 PMOS Saturation Current Source:</strong> Placed a p-channel MOSFET (<strong>VP2106</strong>) on the high side powered by a <strong>10.0 V DC supply</strong>, with the LED (<code>D1</code>) in series with a <strong>10 Ω current-sense resistor (<code>R1</code>)</strong> tied directly to system ground (<code>0V</code>). Driving the PMOS gate with a <strong>5.0 V to 7.5 V triangle ramp</strong> swept the PMOS smoothly through saturation:
+
+\[ I_D = \frac{1}{2} k_p (V_{GS} - V_{to})^2 \]
+from 0 mA up to <strong>149.8 mA</strong> using only two ground-referenced oscilloscope channels.</li>
+<li><strong>Oscilloscope Common-Ground Debugging:</strong> In our initial hookup, attaching Probe 2&rsquo;s ground clip between the LED and sense resistor shorted that node to Probe 1&rsquo;s chassis ground, clamping Channel 2 near 0 V. Recognizing that <strong>all oscilloscope BNC shields share earth ground</strong>, we tied all instrument grounds together at the bottom of the 10 Ω resistor and computed V<sub>LED</sub>(t) = V<sub>CH2</sub>(t) − V<sub>CH1</sub>(t) and I<sub>LED</sub>(t) = V<sub>CH1</sub>(t) / 10 Ω.</li>
+<li><strong>Python Non-Linear Least-Squares Fit &amp; NGspice Parameter Sweep:</strong> Cleaned negative noise-floor samples (I<sub>d</sub> ≤ 0) from our <strong>1,999-point oscilloscope capture (<code>scope_19.csv</code>)</strong>, fit the non-ideal Shockley + series-resistance diode equation:
+
+\[ V_d = n V_T \ln\!\left(\frac{I_d}{I_S}\right) + R_S I_d \quad (V_T = 0.026\text{ V}) \]
+via Python non-linear least squares, and ran a 200-point DC parameter sweep of <code>R2</code> (1 Ω to 1 kΩ) at V<sub>2</sub> = 5.0 V in simulation before measuring the physical circuit.</li>
+</ol>
+<hr>
+<h2 id="the-result-extracted-spice-model--20-hardware-verification">The Result (Extracted SPICE Model &amp; ±2.0% Hardware Verification)</h2>
+<h3 id="1-extracted-non-ideal-led-spice-parameters-scope_19csv-1999-samples">1. Extracted Non-Ideal LED SPICE Parameters (<code>scope_19.csv</code>, 1,999 Samples)</h3>
+<ul>
+<li><strong>Saturation Current (I<sub>S</sub>):</strong> <strong><code>8.48 × 10⁻¹¹ A</code></strong> (84.8 pA)</li>
+<li><strong>Ideality Factor (n):</strong> <strong><code>3.71</code></strong></li>
+<li><strong>Parasitic Series Resistance (R<sub>S</sub>):</strong> <strong><code>0.76 Ω</code></strong> <em>(critical above 30 mA, contributing 0.76 Ω × 0.15 A = 114 mV of Ohmic voltage drop at 150 mA!)</em></li>
+</ul>
+<h3 id="2-simulated-vs-measured-50-v-hardware-verification-requirement--5-error">2. Simulated vs. Measured 5.0 V Hardware Verification (Requirement: &lt; 5% Error)</h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">Target Operating Point (V<sub>supply</sub> = 5.0 V)</th>
+					<th style="text-align: left">SPICE Parameter Sweep (<code>R2</code> &amp; Simulated I<sub>LED</sub>)</th>
+					<th style="text-align: left">Physical Breadboard Resistor Combination (DMM Measured <code>R2</code>)</th>
+					<th style="text-align: left">Measured Physical LED Current (I<sub>LED</sub>)</th>
+					<th style="text-align: center">Current Prediction Error (%)</th>
+					<th style="text-align: center">Status (Spec &lt; ±5%)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Low-Current Mode (10 mA)</strong></td>
+					<td style="text-align: left"><strong>10.0 mA</strong> at R<sub>2</sub> = <strong>320 Ω</strong></td>
+					<td style="text-align: left">270 Ω + 47 Ω in series (<strong>317.0 Ω</strong> measured; −0.94% ΔR)</td>
+					<td style="text-align: left"><strong>9.80 mA</strong></td>
+					<td style="text-align: center"><strong>−2.0%</strong></td>
+					<td style="text-align: center"><strong>PASS</strong> (2.5× tighter than 5% spec)</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>High-Current Mode (100 mA)</strong></td>
+					<td style="text-align: left"><strong>100.0 mA</strong> at R<sub>2</sub> = <strong>30 Ω</strong></td>
+					<td style="text-align: left">24 Ω + 1 Ω + lead/sense resistance (<strong>27.48 Ω</strong> measured; −8.4% ΔR)</td>
+					<td style="text-align: left"><strong>102.0 mA</strong></td>
+					<td style="text-align: center"><strong>+2.0%</strong></td>
+					<td style="text-align: center"><strong>PASS</strong> (2.5× tighter than 5% spec)</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="measured-oscilloscope-ramp-iv-curve-fit--spice-sweep-visuals">Measured Oscilloscope Ramp, I–V Curve Fit &amp; SPICE Sweep Visuals</h2>
+<h3 id="time-varying-led-voltagecurrent-scope_19csv--non-linear-spice-fit">Time-Varying LED Voltage/Current (<code>scope_19.csv</code>) &amp; Non-Linear SPICE Fit</h3>
+<p><img src="/images/plot_lab4_led_characterization.png" alt="Lab 4 Experimental Time-Varying Sweep and Non-Linear I-V Fit"></p>
+<h3 id="bench-characterization-setup-high-side-vp2106-pmos-circuit--dc-parameter-sweep">Bench Characterization Setup, High-Side VP2106 PMOS Circuit &amp; DC Parameter Sweep</h3>
+<p><img src="/images/lab4_bench_setup.png" alt="Lab 4 Bench Setup with Power Supply, Function Generator and Oscilloscope"></p>
+<p><img src="/images/lab4_pmos_schematic.png" alt="High-Side VP2106 PMOS Saturation Current Source Schematic"></p>
+<p><img src="/images/lab4_parameter_sweep_sch.png" alt="SPICE Parameter Sweep Schematic and Table for 5V LED Drive"></p>
+<hr>
+<h2 id="what-this-artifact-demonstrates">What This Artifact Demonstrates</h2>
+<ul>
+<li><strong>Empirical Device Modeling (Hardware → Python → SPICE → Hardware):</strong> Closing the loop between physical oscilloscope data acquisition, non-linear curve fitting (I<sub>S</sub>, n, R<sub>S</sub>), SPICE parameter sweeps, and bench validation within ±2.0%.</li>
+<li><strong>High-Current Analog Testbench Design:</strong> Using a high-side PMOS (<code>VP2106</code>) in saturation so a low-current waveform generator can sweep 150 mA through a grounded sense resistor with only two single-ended scope probes.</li>
+<li><strong>Instrumentation Ground-Loop Diagnostics:</strong> Diagnosing and resolving shared chassis-ground probe shorts on bench oscilloscopes.</li>
+</ul>
+<h2 id="evidence-of-revision--design-journey-note">Evidence of Revision &amp; Design Journey Note</h2>
+<ul>
+<li><strong>Evidence of Revision:</strong> On the bench, we first attempted to characterize the LED using discrete resistors alone (which could not sweep continuous current) and encountered a shared-ground probe short that zeroed Channel 2; revising to the high-side VP2106 PMOS ramp with common-ground differential math (V<sub>CH2</sub> − V<sub>CH1</sub>) produced a clean 1,999-point 0–150 mA curve. Similarly, during the 5 V verification, our initial resistor combinations (200 Ω + 120 Ω = 333 Ω and 3 × 10 Ω = 33 Ω) under-drove the target currents, so we iteratively tuned to 270 Ω + 47 Ω (317 Ω → 9.8 mA) and 24 Ω + 1 Ω (27.48 Ω → 102 mA).</li>
+<li><strong>Start of Semester vs. Now:</strong> At the start of the semester, I used default textbook diode drops (0.7 V) and had never considered oscilloscope probe ground loops or diode series resistance (R<sub>S</sub>). I can now design MOSFET current-sweep fixtures, extract custom SPICE semiconductor models in Python, and predict real hardware currents within 2%.</li>
+</ul>
+
+          </article>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-3">
+        <div id="stickySideBar" class="sticky-sidebar">
+          
+          <aside class="toc">
+              <h5>
+                Table Of Contents
+              </h5>
+              <div class="toc-content">
+                <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem">The Problem</a></li>
+    <li><a href="#my-contribution">My Contribution</a></li>
+    <li><a href="#the-result-extracted-spice-model--20-hardware-verification">The Result (Extracted SPICE Model &amp; ±2.0% Hardware Verification)</a>
+      <ul>
+        <li><a href="#1-extracted-non-ideal-led-spice-parameters-scope_19csv-1999-samples">1. Extracted Non-Ideal LED SPICE Parameters (<code>scope_19.csv</code>, 1,999 Samples)</a></li>
+        <li><a href="#2-simulated-vs-measured-50-v-hardware-verification-requirement--5-error">2. Simulated vs. Measured 5.0 V Hardware Verification (Requirement: &lt; 5% Error)</a></li>
+      </ul>
+    </li>
+    <li><a href="#measured-oscilloscope-ramp-iv-curve-fit--spice-sweep-visuals">Measured Oscilloscope Ramp, I–V Curve Fit &amp; SPICE Sweep Visuals</a>
+      <ul>
+        <li><a href="#time-varying-led-voltagecurrent-scope_19csv--non-linear-spice-fit">Time-Varying LED Voltage/Current (<code>scope_19.csv</code>) &amp; Non-Linear SPICE Fit</a></li>
+        <li><a href="#bench-characterization-setup-high-side-vp2106-pmos-circuit--dc-parameter-sweep">Bench Characterization Setup, High-Side VP2106 PMOS Circuit &amp; DC Parameter Sweep</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-this-artifact-demonstrates">What This Artifact Demonstrates</a></li>
+    <li><a href="#evidence-of-revision--design-journey-note">Evidence of Revision &amp; Design Journey Note</a></li>
+  </ul>
+</nav>
+              </div>
+          </aside>
+          
+
+          
+          <aside class="tags">
+            <h5>Tags</h5>
+            <ul class="tags-ul list-unstyled list-inline">
+              
+              <li class="list-inline-item"><a href="/tags/ec-en-340/"
+                target="_blank"
+              >EC en 340</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/semiconductor-modeling/"
+                target="_blank"
+              >Semiconductor Modeling</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/pmos-current-source/"
+                target="_blank"
+              >PMOS Current Source</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/oscilloscope--python-fit/"
+                target="_blank"
+              >Oscilloscope &amp; Python Fit</a></li>
+              
+              <li class="list-inline-item"><a href="/tags/hardware-verification/"
+                target="_blank"
+              >Hardware Verification</a></li>
+              
+            </ul>
+          </aside>
+          
+
+          
+          <aside class="social">
+            <h5>Social</h5>
+            <div class="social-content">
+              <ul class="list-inline">
+                <li class="list-inline-item text-center">
+                  <a target="_blank" href="https://www.linkedin.com/feed/?shareActive=true&text=Characterizing%20a%20physical%20LED%20from%200%20to%20150%20mA%20using%20a%20VP2106%20PMOS%20saturation%20current%20source%2c%20resolving%20oscilloscope%20shared-ground%20probe%20shorts%2c%20extracting%20Shockley%2bRs%20SPICE%20parameters%20%28Is%20%3d%208.48e-11%20A%2c%20n%20%3d%203.71%2c%20Rs%20%3d%200.76%20%ce%a9%29%20across%201%2c999%20samples%2c%20and%20verifying%2010%20mA%20and%20100%20mA%20operating%20points%20within%20%c2%b12.0%25. http%3a%2f%2flocalhost%3a1313%2fposts%2flab4-led-characterization%2f">
+                    <i class="fab fa-linkedin"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item text-center">
+                  <a target="_blank" href='https://twitter.com/share?text=Artifact%204%3a%20Experimental%20LED%20Characterization%2c%20PMOS%20Current%20Sweep%20%26%20SPICE%20Parameter%20Extraction%20%28Lab%204%29&url=http%3a%2f%2flocalhost%3a1313%2fposts%2flab4-led-characterization%2f&hashtags=EC%20EN%20340%2cSemiconductor%20Modeling%2cPMOS%20Current%20Source%2cOscilloscope%20%26%20Python%20Fit%2cHardware%20Verification'>
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item text-center">
+                  <a target="_blank" href="https://api.whatsapp.com/send?text=Artifact%204%3a%20Experimental%20LED%20Characterization%2c%20PMOS%20Current%20Sweep%20%26%20SPICE%20Parameter%20Extraction%20%28Lab%204%29: http%3a%2f%2flocalhost%3a1313%2fposts%2flab4-led-characterization%2f">
+                    <i class="fab fa-whatsapp"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item text-center">
+                  <a target="_blank" href='mailto:?subject=Artifact%204%3a%20Experimental%20LED%20Characterization%2c%20PMOS%20Current%20Sweep%20%26%20SPICE%20Parameter%20Extraction%20%28Lab%204%29&amp;body=Check%20out%20this%20site http%3a%2f%2flocalhost%3a1313%2fposts%2flab4-led-characterization%2f'>
+                    <i class="fa fa-envelope"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+          
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 col-md-12 col-lg-9 p-4">
+        
+      </div>
+    </div>
+  </div>
+  <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
+    <i class="fas fa-angle-up"></i>
+  </button>
+</section>
+
+
+<div class="progress">
+  <div id="scroll-progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+</div>
+<Script src="/js/scrollProgressBar.js"></script>
+
+
+<script>
+  var topScroll = document.getElementById("topScroll");
+  window.onscroll = function() {scrollFunction()};
+
+  function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+      topScroll.style.display = "block";
+    } else {
+      topScroll.style.display = "none";
+    }
+  }
+
+  function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+
+  
+  let stickySideBarElem = document.getElementById("stickySideBar");
+  let stickyNavBar =  true ;
+  if(stickyNavBar) {
+    let headerElem = document.getElementById("profileHeader");
+    let headerHeight = headerElem.offsetHeight + 15;
+    stickySideBarElem.style.top = headerHeight + "px";
+  } else {
+    stickySideBarElem.style.top = "50px";
+  }
+</script>
+
+
+<script src="/js/readingTime.js"></script>
+
+
+
+  </div><footer>
+    
+
+
+  
+
+ 
+ 
+<div class="container py-3" id="recent-posts">
+    
+    
+    <div class="h3 text-center text-secondary py-3">
+        Artifacts &amp; Homelab Projects
+    </div>
+    <div class="row justify-content-center">
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/artifact-1-rail-splitter/">
+                        <img src="/images/plot_artifact1_ripple.png" class="card-img-top" alt="Artifact 1: Power Supply Rail Splitter &amp; Numerical 1481 Hz Ripple Decoupling (SPICE to PCB)">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/artifact-1-rail-splitter/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Artifact 1: Power Supply Rail Splitter &amp; Numerical 1481 Hz Ripple Decoupling (SPICE to PCB)">Artifact 1: Power Supply …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="the-problem">The Problem</h2>
+<p>In our <strong>EC EN 340 Laser Tag Analog Interface Board (Lab 3)</strong>, the optical receiver had to operate from a single <strong>3.3 V digital supply rail (<code>V1</code>) contaminated with a 30.0 mV peak (60.0 mV<sub>pp</sub>) AC ripple at 1481 Hz</strong>—which sits directly inside the nine-player <strong>1250 Hz – 3636 Hz</strong> target passband. …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">December 3, 2026</span>
+                    <a href="/posts/artifact-1-rail-splitter/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/spice-simulation-lab/">
+                        <img src="/images/plot_artifact2_bode_transient.png" class="card-img-top" alt="Artifact 2: Dual Op-Amp Optical Receiver — Passive Loading, 1 MHz GBW, 40 nA/1 pA SNR &amp; Flatness">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/spice-simulation-lab/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Artifact 2: Dual Op-Amp Optical Receiver — Passive Loading, 1 MHz GBW, 40 nA/1 pA SNR &amp; Flatness">Artifact 2: Dual Op-Amp …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="the-problem">The Problem</h2>
+<p>In <strong>EC EN 340 Lab 3 (Milestone 1)</strong>, our optical receiver had to detect weak laser-tag photodiode pulses across <strong>nine player frequencies (1250 Hz to 3636 Hz)</strong> using <strong>at most two operational amplifiers (one MCP6002 dual IC)</strong> while rejecting:</p>
+<ul>
+<li><strong>1 mA DC</strong> ambient sunlight (<code>In1</code>),</li>
+<li><strong>400 nA optical …</strong></li></ul></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">December 3, 2026</span>
+                    <a href="/posts/spice-simulation-lab/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/artifact-4-netlist-verification/">
+                        <img src="/images/lab3_pcb_front_back.png" class="card-img-top" alt="Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB &amp; 40-ft Laser Tag Passoff (Lab 3)">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/artifact-4-netlist-verification/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Artifact 3: Before/After Filter Revision, Two-Sided KiCad PCB &amp; 40-ft Laser Tag Passoff (Lab 3)">Artifact 3: Before/After …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="the-problem">The Problem</h2>
+<p>Simulating a circuit in SPICE is only the first step; delivering a physical <strong>3.3 V Laser Tag Analog Interface PCB</strong> for <strong>EC EN 390</strong> integration required solving three successive engineering challenges across <strong>Milestones 1, 2, 3, and 4</strong>:</p>
+<ol>
+<li><strong>SPICE Netlist Revision (M1):</strong> Early SPICE drafts suffered …</li></ol></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">December 3, 2026</span>
+                    <a href="/posts/artifact-4-netlist-verification/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/lab4-led-characterization/">
+                        <img src="/images/plot_lab4_led_characterization.png" class="card-img-top" alt="Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4)">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/lab4-led-characterization/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Artifact 4: Experimental LED Characterization, PMOS Current Sweep &amp; SPICE Parameter Extraction (Lab 4)">Artifact 4: Experimental …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="the-problem">The Problem</h2>
+<p>In <strong>EC EN 340 Lab 4 (Transmitter Board LED Characterization)</strong>, we needed to build an accurate <strong>NGspice / QUCS diode macromodel (<code>Is</code>, <code>N</code>, <code>Rs</code>)</strong> for a physical transmitter LED across its full high-current operating range (<strong>0 mA to 150 mA</strong>) and use that model to select current-limiting resistors (<code>R2 …</code></p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">November 19, 2026</span>
+                    <a href="/posts/lab4-led-characterization/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/homelab-infrastructure-iac/">
+                        <img src="/images/homelab_architecture.svg" class="card-img-top" alt="Security &amp; Cloud-Native Homelab Architecture (Proxmox, K3s, CrowdSec &amp; Ansible IaC)">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/homelab-infrastructure-iac/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Security &amp; Cloud-Native Homelab Architecture (Proxmox, K3s, CrowdSec &amp; Ansible IaC)">Security &amp; Cloud-Native …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="architecture-overview">Architecture Overview</h2>
+<p>To apply enterprise <strong>Security Infrastructure Engineering</strong>, <strong>DevSecOps</strong>, and <strong>Site Reliability Engineering (SRE)</strong> principles hands-on, I architected and maintain a multi-node virtualized and containerized homelab environment managed through <strong>Infrastructure as Code (IaC)</strong>.</p>
+<p><img src="/images/homelab_architecture.svg" alt="Homelab Architecture Diagram"></p>
+<h3 id="core-infrastructure-metrics--highlights">Core …</h3></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">November 9, 2026</span>
+                    <a href="/posts/homelab-infrastructure-iac/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 pt-2">
+            <div class="card h-100">
+                
+                <div class="card-header">
+                    <a href="/posts/second-artifact/">
+                        <img src="/images/plot_artifact3_robot_transient.png" class="card-img-top" alt="Artifact 5: Single-Supply Light-Following Robot Filter — Amplitude, Offset &amp; Supply Limit Audit">
+                    </a>
+                </div>
+                
+                <div class="card-body bg-transparent p-3 shadow-sm">
+                    <a href="/posts/second-artifact/" class="primary-font card-title">
+                        <h5 class="card-title bg-transparent" title="Artifact 5: Single-Supply Light-Following Robot Filter — Amplitude, Offset &amp; Supply Limit Audit">Artifact 5: Single-Supply …</h5>
+                    </a>
+                    <div class="card-text secondary-font">
+                        <p><h2 id="the-problem">The Problem</h2>
+<p>The objective of this <strong>EC EN 340</strong> circuit was to condition the optical sensor signal for an autonomous light-following robot operating from a single battery supply (<code>V1 = 9 V</code>) and 0 V ground, with no negative voltage rail available. Static ambient room lighting creates a DC photodiode …</p></p>
+                    </div>
+                </div>
+                <div class="mt-auto card-footer">
+                    <span class="float-start">October 8, 2026</span>
+                    <a href="/posts/second-artifact/" class="float-end btn btn-outline-info btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="text-center pt-2">
+    
+    <span class="px-1">
+        <a href="https://github.com/landon-wilmott" target="_blank" aria-label="github">
+            <svg xmlns="http://www.w3.org/2000/svg" width="2.7em" height="2.7em" viewBox="0 0 1792 1792">
+                <path id="footer-socialNetworks-github-svg-path"
+                    d="M522 1352q-8 9-20-3-13-11-4-19 8-9 20 3 12 11 4 19zm-42-61q9 12 0 19-8 6-17-7t0-18q9-7 17 6zm-61-60q-5 7-13 2-10-5-7-12 3-5 13-2 10 5 7 12zm31 34q-6 7-16-3-9-11-2-16 6-6 16 3 9 11 2 16zm129 112q-4 12-19 6-17-4-13-15t19-7q16 5 13 16zm63 5q0 11-16 11-17 2-17-11 0-11 16-11 17-2 17 11zm58-10q2 10-14 14t-18-8 14-15q16-2 18 9zm964-956v960q0 119-84.5 203.5t-203.5 84.5h-224q-16 0-24.5-1t-19.5-5-16-14.5-5-27.5v-239q0-97-52-142 57-6 102.5-18t94-39 81-66.5 53-105 20.5-150.5q0-121-79-206 37-91-8-204-28-9-81 11t-92 44l-38 24q-93-26-192-26t-192 26q-16-11-42.5-27t-83.5-38.5-86-13.5q-44 113-7 204-79 85-79 206 0 85 20.5 150t52.5 105 80.5 67 94 39 102.5 18q-40 36-49 103-21 10-45 15t-57 5-65.5-21.5-55.5-62.5q-19-32-48.5-52t-49.5-24l-20-3q-21 0-29 4.5t-5 11.5 9 14 13 12l7 5q22 10 43.5 38t31.5 51l10 23q13 38 44 61.5t67 30 69.5 7 55.5-3.5l23-4q0 38 .5 103t.5 68q0 22-11 33.5t-22 13-33 1.5h-224q-119 0-203.5-84.5t-84.5-203.5v-960q0-119 84.5-203.5t203.5-84.5h960q119 0 203.5 84.5t84.5 203.5z" />
+
+                <metadata>
+                    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                        xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+                        <rdf:Description about="https://iconscout.com/legal#licenses"
+                            dc:title="Github, Online, Project, Hosting, Square"
+                            dc:description="Github, Online, Project, Hosting, Square" dc:publisher="Iconscout"
+                            dc:date="2016-12-14" dc:format="image/svg+xml" dc:language="en">
+                            <dc:creator>
+                                <rdf:Bag>
+                                    <rdf:li>Font Awesome</rdf:li>
+                                </rdf:Bag>
+                            </dc:creator>
+                        </rdf:Description>
+                    </rdf:RDF>
+                </metadata>
+            </svg>
+        </a>
+    </span>
+    
+
+    
+    <span class="px-1">
+        <a href="https://www.linkedin.com/in/landon-wilmott-1a92a61ba/" target="_blank" aria-label="linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" width='2.4em' height='2.4em' fill="#fff" aria-label="LinkedIn"
+                viewBox="0 0 512 512">
+                <rect width="512" height="512" fill="#0077b5" rx="15%" />
+                <circle cx="142" cy="138" r="37" />
+                <path stroke="#fff" stroke-width="66" d="M244 194v198M142 194v198" />
+                <path d="M276 282c0-20 13-40 36-40 24 0 33 18 33 45v105h66V279c0-61-32-89-76-89-34 0-51 19-59 32" />
+            </svg>
+        </a>
+    </span>
+    
+
+    
+
+    
+
+    
+</div><div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-4 text-center">
+            
+                <div class="pb-2">
+                    <a href="http://localhost:1313/" title="Landon Wilmott | Security Infrastructure &amp; Computer Engineering Portfolio">
+                        <img alt="Footer logo" src="/fav.png"
+                            height="40px" width="40px">
+                    </a>
+                </div>
+            
+            &copy; 2026  All Rights Reserved
+            <div class="text-secondary">
+                Made with
+                <span class="text-danger">
+                    &#10084;
+                </span>
+                and
+                <a href="https://github.com/gurusabarish/hugo-profile" target="_blank"
+                    title="Designed and developed by gurusabarish">
+                    Hugo Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</footer><script src="/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+        document.documentElement.classList.remove('dark');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+    }
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            document.documentElement.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+</script>
+
+
+    <script>
+      window.searchIndexURL = "/index.json";
+    </script>
+    <script src="/js/search.js"></script>
+
+
+
+<!-- MathJax v3 -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" integrity="sha384-M5jmNxKC9EVnuqeMwRHvFuYUE8Hhp0TgBruj/GZRkYtiMrCRgH7yvv5KY+Owi7TW" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+  <section id="search-content" class="py-2">
+    <div class="container" id="search-results"></div>
+  </section>
+</body>
+
+</html>

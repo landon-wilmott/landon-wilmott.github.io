@@ -124,6 +124,44 @@ def check_links_and_assets() -> None:
     ok(f"Internal link & image integrity verified ({checked_links} references across {len(html_files)} HTML pages)")
 
 
+def check_typography_and_tables() -> None:
+    """Ensure no broken raw LaTeX/Markdown math or malformed table rows appear in rendered HTML."""
+    html_files = sorted(PUBLIC_DIR.rglob("*.html"))
+    for html_file in html_files:
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        # Strip <script> blocks before checking body text
+        body = re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.DOTALL | re.IGNORECASE)
+
+        # Catch broken inline-$ LaTeX or unrendered \text / \Omega / \mu outside display \[...\] blocks
+        body_no_display_math = re.sub(r"\\\[.*?\\\]", "", body, flags=re.DOTALL)
+        for bad_token in (r"\text{", r"\Omega", r"\mu", r"\pm", r"\to", r"\frac"):
+            if bad_token in body_no_display_math:
+                fail(
+                    f"Unrendered raw LaTeX token '{bad_token}' found in "
+                    f"{html_file.relative_to(ROOT)}"
+                )
+        if re.search(r"\$[^<\s][^$\n]{0,80}\$", body_no_display_math):
+            fail(
+                f"Raw inline '$...$' math delimiter found in {html_file.relative_to(ROOT)} "
+                "(use native UTF-8/<sub> or \\[...\\] passthrough instead)"
+            )
+
+        # Verify every HTML table has matching column counts in all rows
+        for tbl in re.findall(r"<table\b[^>]*>.*?</table>", body, flags=re.DOTALL | re.IGNORECASE):
+            rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", tbl, flags=re.DOTALL | re.IGNORECASE)
+            col_counts = [
+                len(re.findall(r"<t[hd]\b", r, flags=re.IGNORECASE))
+                for r in rows
+            ]
+            if len(set(col_counts)) > 1:
+                fail(
+                    f"Mismatched table column counts {col_counts} in "
+                    f"{html_file.relative_to(ROOT)}"
+                )
+
+    ok("HTML typography, math passthrough, and table column integrity verified")
+
+
 def check_required_sections() -> None:
     index_html = (PUBLIC_DIR / "index.html").read_text(encoding="utf-8")
     required_ids = [
@@ -150,6 +188,7 @@ def check_required_sections() -> None:
         "posts/spice-simulation-lab/index.html",
         "posts/second-artifact/index.html",
         "posts/artifact-4-netlist-verification/index.html",
+        "posts/lab4-led-characterization/index.html",
         "posts/homelab-infrastructure-iac/index.html",
         "portfolio-overview/index.html",
     ]
@@ -157,7 +196,7 @@ def check_required_sections() -> None:
         if not (PUBLIC_DIR / page).exists():
             fail(f"Required portfolio page missing from build: public/{page}")
 
-    ok("All required resume sections, 4 EC EN 340 artifacts, Homelab IaC page, and BYU Aims verified")
+    ok("All required resume sections, 5 EC EN 340 artifacts, Homelab IaC page, and BYU Aims verified")
 
 
 def main() -> None:
@@ -166,6 +205,7 @@ def main() -> None:
     check_markdown_frontmatter()
     check_secret_and_ip_leaks()
     check_links_and_assets()
+    check_typography_and_tables()
     check_required_sections()
     print("🎉 All CI checks passed successfully!")
 
