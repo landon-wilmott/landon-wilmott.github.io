@@ -1,89 +1,114 @@
 <section id="design-journey" class="py-5">
   <div class="container">
     <div class="text-center mb-2">
-      <span class="rubric-tag">Reflection, Iteration &amp; BYU Mission Alignment</span>
+      <span class="rubric-tag">Engineering Growth, Aims Alignment &amp; Verification Transparency</span>
     </div>
-    <h3 class="text-center mb-4">Evidence of Revision, Design Journey &amp; BYU Aims</h3>
+    <h3 class="text-center mb-4">Final Design Journey Reflection, BYU Aims &amp; Verification Notes</h3>
 
     <div class="row g-4 px-2 px-md-4">
-      <!-- Evidence of Revision Based on Feedback -->
-      <div class="col-lg-6">
+      <!-- Final Design Journey Reflection -->
+      <div class="col-lg-7">
         <div class="journey-card h-100 p-4">
-          <span class="rubric-tag">Iterative Improvement</span>
-          <h4 class="mb-3"><i class="fas fa-sync-alt me-2"></i>Evidence of Revision Based on Feedback</h4>
-          <p class="secondary-font">
-            Both my circuit hardware and this portfolio underwent major quantitative revisions driven by TA feedback and bench measurements:
+          <span class="rubric-tag">Semester Progression</span>
+          <h4 class="mb-3"><i class="fas fa-route me-2"></i>Final Design Journey Reflection: My Growth as a Circuit Designer</h4>
+          <p class="secondary-font mb-3">
+            Over the course of <strong>EC EN 340</strong>, my approach to electronic circuit design shifted from solving idealized textbook formulas on paper to engineering, debugging, and verifying physical mixed-signal hardware under real electrical and manufacturing constraints:
           </p>
-          <ul class="secondary-font ps-3">
+          <ul class="secondary-font ps-3 mb-0">
             <li class="mb-2">
-              <strong>Replacing Ideal 120 dB Claims with Loaded + GBW &amp; <code>M1.cir</code> Results (Artifacts 1 &amp; 2):</strong> Following TA feedback, I replaced naive resistor-ratio gain claims (1 MΩ / 1 kΩ → 120 dB) with labeled NGspice Bode/sweep plots quantifying passive HPF loading (−20.1 dB), LPF loading (−3.2 dB), and MCP6002 1 MHz GBW (84.4 dB small-signal / 74.4 dB in <code>M1.cir</code>), numerically verified 1481 Hz rail ripple attenuation (30.0 mV → <strong>1.44 µV</strong>, <strong>−86.4 dB</strong>), and reconciled <code>Is = 1 pA</code> (Test 1 noise mode, V<sub>n</sub> = 0.296 V<sub>pp</sub>) with the true <code>Is = 40 nA</code> player signal (V<sub>s</sub> = 1.054 V<sub>pp</sub>, <strong>V<sub>s</sub> − V<sub>n</sub> = 0.758 V<sub>pp</sub></strong>, 9-frequency flatness <strong>0.655 &lt; 0.707</strong>).
+              <strong>Phase 1 — Moving Beyond Idealized Textbook Assumptions:</strong> I entered the semester treating voltage rails as noiseless batteries, diodes as fixed 0.7 V drops, and op-amp cascades as isolated gain blocks (A<sub>v</sub> = −R<sub>f</sub> / R<sub>in</sub>). When my early Milestone 1 analysis multiplied two 1 MΩ / 1 kΩ stages into an assumed 120 dB gain, NGspice and TA feedback taught me to account for <strong>inter-stage impedance loading (−20.1 dB across our unbuffered passive HPF)</strong> and the <strong>MCP6002's 1 MHz Gain-Bandwidth Product</strong> (which creates a closed-loop pole at f<sub>3dB</sub> = 1 kHz at 60 dB gain and explains our 74.4 dB achieved <code>M1.cir</code> gain and 39.6% upper-band roll-off).
             </li>
             <li class="mb-2">
-              <strong>SPICE → Breadboard → Two-Sided KiCad PCB Revision (Artifact 3):</strong> Added a quantitative Before/After SPICE netlist check (−40.8 dB at 100 Hz), then eliminated all 6 noise-pickup passive RC stages on our breadboard in favor of an asymmetric 2-stage active MCP6002 filter (1–10 kHz 60 dB + 1–6 kHz 46 dB) and 100 Ω stiff virtual ground—cutting flatness droop from <strong>0.655 → 0.121</strong> (breadboard) and achieving <strong>308.0 mV net signal (0.332 flatness, 8.0 / 8.0 + bonus)</strong> and <strong>81.0 mV CAT4104 Tx passoff</strong> on our soldered PCB at 40 feet.
+              <strong>Phase 2 — Mastering Bench Instrumentation &amp; Empirical Device Modeling (Lab 4):</strong> Moving onto physical lab equipment forced me to confront how test instruments interact with a circuit under test. When a misplaced second oscilloscope probe ground clip shorted our sense resistor through shared BNC chassis ground, I learned to design ground-referenced test fixtures—using a high-side <strong>VP2106 PMOS in saturation</strong> to sweep 0–150 mA through a low-side 10 Ω resistor, fitting 1,999 samples in Python to extract non-ideal Shockley + series-resistance parameters (I<sub>S</sub> = 8.48 × 10⁻¹¹ A, n = 3.71, R<sub>S</sub> = 0.76 Ω), and predicting physical 5.0 V LED currents within <strong>±2.0%</strong>.
             </li>
             <li class="mb-0">
-              <strong>Experimental Lab 4 LED Fit &amp; Single-Supply IC Limit Audit (Artifacts 4 &amp; 5):</strong> Added our Lab 4 VP2106 PMOS oscilloscope characterization (1,999 points, I<sub>S</sub> = 8.48 × 10⁻¹¹ A, n = 3.71, R<sub>S</sub> = 0.76 Ω, <strong>±2.0% hardware error</strong>) and verified the Light-Following Robot's +4.50 V / 0.00 V offsets, ±0.50 V swing, and 9.0 V vs. MCP6002 6.0 V supply limits.
+              <strong>Phase 3 — Full-Lifecycle Hardware Redesign &amp; Two-Sided KiCad PCB Verification (Lab 3):</strong> Building our optical receiver on a breadboard revealed a physical reality SPICE does not show automatically: six high-impedance passive RC stages acted as antennas for ambient EMI. Having the confidence to <strong>eliminate all six passive stages</strong> in favor of an asymmetric 2-stage active MCP6002 filter (60 dB @ 1.01–10.6 kHz + 46 dB @ 1.12–5.31 kHz), stiffen our virtual ground from 100 kΩ to <strong>100 Ω (Z<sub>th</sub> = 50 Ω)</strong> over a dedicated KiCad copper plane, adapt our soldering around drill/footprint mismatches, and verify <strong>308.0 mV net receiver margin at 40 feet</strong> alongside an <strong>81.0 mV CAT4104 transmitter</strong> marks my transition from circuit student to capable hardware designer.
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Design Journey Note -->
-      <div class="col-lg-6">
+      <!-- Summary of Key Revisions & Iterative Mastery -->
+      <div class="col-lg-5">
         <div class="journey-card h-100 p-4">
-          <span class="rubric-tag">Semester Growth</span>
-          <h4 class="mb-3"><i class="fas fa-route me-2"></i>Design Journey Note: Start of Semester vs. Now</h4>
-          <p class="secondary-font">
-            <strong>What I can now do that I could not do at the beginning of the semester:</strong>
+          <span class="rubric-tag">Iterative Engineering</span>
+          <h4 class="mb-3"><i class="fas fa-sync-alt me-2"></i>Key Revisions &amp; What Changed</h4>
+          <p class="secondary-font mb-3">
+            Every artifact in this portfolio documents concrete technical revisions driven by simulation data, bench testing, and review feedback:
           </p>
-          <ul class="secondary-font ps-3">
+          <ul class="secondary-font ps-3 mb-0">
             <li class="mb-2">
-              <strong>Take a Mixed-Signal Circuit from SPICE to a Custom Fabricated KiCad PCB:</strong> At the start of EC EN 340, I had never laid out a printed circuit board, routed a virtual-ground copper plane, or debugged breadboard EMI pickup using 100 kHz FFT captures. I can now design, simulate, prototype, route in KiCad, solder, and range-test a complete 3.3 V optical transceiver PCB at 40 feet.
+              <strong>Power Integrity &amp; Stiff Virtual Ground (<a href="/posts/artifact-1-rail-splitter/">Artifact 1</a>):</strong> Added 3-stage 10 Ω / 159 µF decoupling to attenuate 1481 Hz in-band supply ripple by <strong>−86.4 dB (30.0 mV → 1.44 µV)</strong>, then lowered PCB divider resistors from 100 kΩ to <strong>100 Ω</strong> to prevent virtual-ground drift under load.
             </li>
             <li class="mb-2">
-              <strong>Model Real-World Non-Idealities (Loading, Op-Amp GBW &amp; Diode R<sub>S</sub>):</strong> Rather than multiplying idealized textbook formulas (A<sub>v</sub> = −R<sub>f</sub> / R<sub>in</sub> or V<sub>d</sub> = 0.7 V), I can quantify passive RC inter-stage loading, predict 1 MHz GBW upper-band droop, extract custom semiconductor SPICE parameters (I<sub>S</sub>, n, R<sub>S</sub>) via Python curve fitting within ±2.0%, and audit IC datasheet supply limits (6.0 V max on MCP6002).
+              <strong>Non-Ideal Gain, Flatness &amp; Signal Reconciliation (<a href="/posts/spice-simulation-lab/">Artifact 2</a>):</strong> Replaced idealized 120 dB ratio claims with loaded + 1 MHz GBW Bode curves, reconciled the <code>Is = 1 pA</code> noise-test mode (V<sub>n</sub> = 0.296 V<sub>pp</sub>) against the <code>Is = 40 nA</code> player signal (V<sub>s</sub> = 1.054 V<sub>pp</sub>, net 0.758 V<sub>pp</sub>), and quantified 9-frequency flatness (0.655).
+            </li>
+            <li class="mb-2">
+              <strong>Passive-to-Active Hardware Redesign &amp; DFM Audit (<a href="/posts/artifact-4-netlist-verification/">Artifact 3</a>):</strong> Removed noise-pickup passive RC stages to improve passband flatness from <strong>0.655 → 0.121</strong> (breadboard) and <strong>0.332</strong> (final 40-ft PCB), and documented caliper/C0G DFM fixes after resolving drill and SMD footprint mismatches.
             </li>
             <li class="mb-0">
-              <strong>Debug Bench Instrumentation &amp; Hardware Discrepancies Methodically:</strong> From resolving shared oscilloscope BNC ground-clip shorts in Lab 4 to identifying 6250 Hz 5th-harmonic square-wave feedthrough and adapting to PCB drill/footprint mismatches in Lab 3, I can diagnose root causes across simulation and physical hardware.
+              <strong>Probe Grounding &amp; IC Datasheet Protection (<a href="/posts/lab4-led-characterization/">Artifacts 4</a> &amp; <a href="/posts/second-artifact/">5</a>):</strong> Fixed BNC ground-loop shorting via differential scope math, and audited the MCP6002's <strong>6.0 V max supply rating</strong> and −0.3 V ADC clamps against a 9.0 V battery schematic.
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Connection to BYU Aims -->
+      <!-- Connection to at least two BYU Aims with specific evidence -->
       <div class="col-12" id="byu-aims">
         <div class="journey-card p-4 p-md-5 mt-2">
-          <div class="row align-items-center">
+          <div class="row align-items-start g-4">
             <div class="col-lg-8">
-              <span class="rubric-tag">Mission Alignment</span>
-              <h4 class="mb-3"><i class="fas fa-university me-2"></i>Connection to the Aims of a BYU Education</h4>
+              <span class="rubric-tag">BYU Mission Alignment</span>
+              <h4 class="mb-3"><i class="fas fa-university me-2"></i>Connecting Specific Engineering Evidence to the Aims of a BYU Education</h4>
               <p class="secondary-font mb-3">
-                My work in EC EN 340, my induction into <strong>Tau Beta Pi</strong>, and my career preparation in security infrastructure directly embody two core pillars from the <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Aims of a BYU Education (aims.byu.edu)</a>:
+                My circuit design work in EC EN 340 and my broader Computer Engineering training connect directly to three pillars of the <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Aims of a BYU Education (aims.byu.edu)</a>:
               </p>
               <ul class="secondary-font ps-3 mb-0">
-                <li class="mb-2">
-                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Intellectually Enlarging</a>:</strong> BYU defines an intellectually enlarging education as uniting rigorous theory with practical competence. In EC EN 340, bridging mathematical transfer functions and Shockley diode equations with physical realities—passive stage loading, 1 MHz op-amp gain-bandwidth limits, 1481 Hz supply ripple, oscilloscope ground loops, and custom two-sided PCB layout—taught me to back every engineering claim with measured evidence. This same cross-layer rigor drives my work in network virtualization and security infrastructure.
+                <li class="mb-3">
+                  <strong>1. <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Intellectually Enlarging</a> (Uniting Mathematical Theory with Physical Reality):</strong> An intellectually enlarging engineering education requires knowing both <em>how</em> theoretical models work and <em>where</em> idealized assumptions break down. In <a href="/posts/spice-simulation-lab/">Artifact 2</a> and <a href="/posts/artifact-4-netlist-verification/">Artifact 3</a>, diagnosing why two 60 dB op-amp resistor ratios produced 74.4 dB (1.054 V<sub>pp</sub>) rather than 120 dB required uniting complex impedance theory (−20.1 dB passive RC loading) and frequency-domain pole analysis (MCP6002 1 MHz GBW) with 100 kHz FFT bench measurements (identifying the 114.0 mV peak at 6250 Hz as the 5th harmonic of a 1250 Hz square wave). Likewise, in <a href="/posts/lab4-led-characterization/">Artifact 4</a>, combining Shockley semiconductor theory with a 0.76 Ω ohmic series-resistance term in Python enabled ±2.0% current prediction on physical hardware.
+                </li>
+                <li class="mb-3">
+                  <strong>2. <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Character Building</a> (Intellectual Honesty &amp; Disciplined Verification):</strong> Engineering integrity—echoed in <strong>Tau Beta Pi's</strong> motto, <em>"Integrity and Excellence in Engineering"</em>—means reporting what measured data actually proves rather than what an idealized formula predicts, and owning mistakes transparently. When TA feedback highlighted that my initial draft overstated passband gain from resistor ratios, I re-simulated every stage to publish the true loaded + GBW curves (<a href="/posts/spice-simulation-lab/">Artifact 2</a>). Similarly, in <a href="/posts/artifact-4-netlist-verification/">Artifact 3</a> I candidly documented our PCB layout footprint mistakes (undersized capacitor drill holes and an SMD vs. through-hole photodiode pad), and in <a href="/posts/second-artifact/">Artifact 5</a> I flagged that a 9.0 V simulation rail would destroy a physical 6.0 V-rated MCP6002 IC without regulation.
                 </li>
                 <li class="mb-0">
-                  <strong><a href="https://aims.byu.edu/" target="_blank" rel="noopener">Lifelong Learning and Service</a> &amp; <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Character Building</a>:</strong> Engineering and cybersecurity are disciplines of honest stewardship—reflected in Tau Beta Pi's motto, <em>"Integrity and Excellence in Engineering."</em> Whether mentoring 8 student technicians at BYU Life Sciences IT, revising an analysis when empirical data shows 74.4–84.4 dB rather than an idealized 120 dB, or hardening critical server infrastructure, intellectual honesty and disciplined verification allow me to build dependable systems that serve others with integrity.
+                  <strong>3. <a href="https://aims.byu.edu/" target="_blank" rel="noopener">Lifelong Learning and Service</a> (Technical Mentorship &amp; Dependable Systems):</strong> Technical mastery is ultimately meant to build reliable systems and lift teams. Collaborating closely with lab teammates to troubleshoot oscilloscope ground loops (<a href="/posts/lab4-led-characterization/">Artifact 4</a>) and route/solder our two-sided Laser Tag PCB (<a href="/posts/artifact-4-netlist-verification/">Artifact 3</a>) mirrors my daily work at <strong>BYU Life Sciences IT</strong>, where I mentor 8 student technicians and protect 1,200+ campus endpoints, as well as my self-directed learning in <a href="/posts/homelab-infrastructure-iac/">Ansible/K3s security infrastructure</a>.
                 </li>
               </ul>
             </div>
-            <div class="col-lg-4 text-center mt-4 mt-lg-0">
-              <div class="p-4 rounded-3" style="background-color: var(--background-color); border: 1px solid rgba(100,149,237,0.3);">
+            <div class="col-lg-4">
+              <div class="p-4 rounded-3 mb-3" style="background-color: var(--background-color); border: 1px solid rgba(100,149,237,0.3);">
                 <h5 class="fw-bold mb-2">BYU Aims Reference</h5>
                 <p class="secondary-font small mb-3">
-                  <em>"Spiritually Strengthening, Intellectually Enlarging, Character Building, and leading to Lifelong Learning and Service."</em>
+                  <em>"A BYU education should be (1) spiritually strengthening, (2) intellectually enlarging, and (3) character building, leading to (4) lifelong learning and service."</em>
                 </p>
                 <a class="btn btn-sm btn-outline-primary mb-2 w-100" href="https://aims.byu.edu/" target="_blank" rel="noopener">
-                  Visit aims.byu.edu ↗
+                  Explore aims.byu.edu ↗
                 </a>
                 <a class="btn btn-sm btn-outline-secondary w-100" href="/portfolio-overview/#6-connection-to-byu-aims">
-                  Read Full Aims Reflection →
+                  View Complete Portfolio Overview →
                 </a>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- AI Use & Engineering Verification Disclosure -->
+      <div class="col-12" id="ai-disclosure">
+        <div class="journey-card p-4 mt-1">
+          <span class="rubric-tag">Academic &amp; Engineering Transparency</span>
+          <h4 class="mb-2"><i class="fas fa-check-double me-2"></i>AI Tool Disclosure &amp; Engineering Verification Statement</h4>
+          <p class="secondary-font mb-2">
+            In accordance with course portfolio guidelines, I used <strong>Google Gemini (via the Antigravity IDE assistant)</strong> during the preparation of this website and personally verified all technical content, circuit models, and measured results:
+          </p>
+          <ul class="secondary-font ps-3 mb-0">
+            <li class="mb-1">
+              <strong>How the Tool Helped:</strong> Assisted with adapting the Hugo static-site theme, structuring responsive navigation/CSS and the GitHub Pages CI/CD pipeline (<code>.github/workflows/deploy.yml</code> and <code>scripts/verify_site.py</code>), formatting Python/NGspice verification plots from my raw netlists and oscilloscope CSV files, and polishing technical prose organization.
+            </li>
+            <li class="mb-0">
+              <strong>What I Personally Checked, Corrected &amp; Verified:</strong> All underlying circuit designs, KiCad PCB layouts, soldered hardware prototypes, and experimental datasets come directly from my own EC EN 340 lab work. I personally verified every component value and metric against my primary lab records (<code>M1.cir</code> SPICE outputs, 100 kHz optical passoff captures <code>scope_17.csv</code>, <code>scope_09.csv</code>, <code>rd4.csv</code>, <code>scope_39.csv</code>, and Lab 4's 1,999-sample <code>scope_19.csv</code> curve fit); replaced early over-idealized 120 dB gain wording and an uncontextualized <code>Is = 1 pA</code> noise-test screenshot value with verified passive-loaded + 1 MHz GBW results at <code>Is = 40 nA</code>; checked IC datasheet voltage limits (MCP6002 6.0 V maximum rating); and inspected the live rendered site to catch and fix Markdown/LaTeX formatting errors and confirm all resume credentials.
+            </li>
+          </ul>
         </div>
       </div>
     </div>

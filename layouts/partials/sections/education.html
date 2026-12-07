@@ -1,0 +1,48 @@
+{{ if .Site.Params.education.enable | default false }}
+{{- $education := .Site.Language.Params.education | default .Site.Params.education -}}
+<section id="education" class="py-4">
+    <div class="container">
+        <h3 class="text-center mb-4">{{ $education.title | default .Site.Params.education.title | default (i18n "education") }}</h3>
+        <div class="row g-4 justify-content-center px-2 px-md-4">
+            {{ range $index, $element := $education.items | default .Site.Params.education.items }}
+            <div class="col-lg-6 col-md-6">
+                <div class="card h-100 d-flex flex-column">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h5 class="card-title mb-0">{{ .title }}</h5>
+                            <small class="text-nowrap">{{ .date }}</small>
+                        </div>
+
+                        {{ if .school.url }}
+                        <a href="{{ .school.url }}" target="_blank" rel="noopener">
+                            <h6 class="mb-1">{{ .school.name }}</h6>
+                        </a>
+                        {{ else }}
+                        <h6 class="mb-1">{{ .school.name }}</h6>
+                        {{ end }}
+
+                        {{ if .GPA }}
+                        <div class="py-1 small">
+                            <strong>GPA:</strong> <i>{{ .GPA }}</i>
+                        </div>
+                        {{ end }}
+
+                        <div class="py-1 education-content secondary-font flex-grow-1">
+                            {{ .content | markdownify }}
+                        </div>
+
+                        {{ if .featuredLink.enable }}
+                        <div class="pt-2 mt-auto">
+                            <a href="{{ .featuredLink.url }}" class="btn btn-sm">
+                                {{ .featuredLink.name | default "Featured" }}
+                            </a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

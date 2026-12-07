@@ -174,6 +174,7 @@ def check_required_sections() -> None:
         "id=projects",
         "id=design-journey",
         "id=byu-aims",
+        "id=ai-disclosure",
         "id=contact",
     ]
     for req in required_ids:
@@ -183,12 +184,15 @@ def check_required_sections() -> None:
         if unquoted not in index_html and quoted not in index_html:
             fail(f"Homepage (public/index.html) is missing required section: {req}")
 
-    required_pages = [
+    artifact_pages = [
         "posts/artifact-1-rail-splitter/index.html",
         "posts/spice-simulation-lab/index.html",
         "posts/second-artifact/index.html",
         "posts/artifact-4-netlist-verification/index.html",
         "posts/lab4-led-characterization/index.html",
+    ]
+    required_pages = [
+        *artifact_pages,
         "posts/homelab-infrastructure-iac/index.html",
         "portfolio-overview/index.html",
     ]
@@ -196,7 +200,20 @@ def check_required_sections() -> None:
         if not (PUBLIC_DIR / page).exists():
             fail(f"Required portfolio page missing from build: public/{page}")
 
-    ok("All required resume sections, 5 EC EN 340 artifacts, Homelab IaC page, and BYU Aims verified")
+    required_rubric_headings = [
+        "What I Was Trying to Do",
+        "My Contribution",
+        "The Result",
+        "What I Learned",
+        "What This Artifact Demonstrates",
+    ]
+    for art_page in artifact_pages:
+        art_html = (PUBLIC_DIR / art_page).read_text(encoding="utf-8")
+        for heading in required_rubric_headings:
+            if heading not in art_html:
+                fail(f"Artifact page public/{art_page} is missing rubric heading '{heading}'")
+
+    ok("All required resume sections, 5-part rubric headings on all 5 artifacts, BYU Aims, and AI Disclosure verified")
 
 
 def main() -> None:

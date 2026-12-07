@@ -15,24 +15,25 @@ mathjax: true
 weight: 2
 ---
 
-## The Problem
-In **EC EN 340 Lab 3 (Milestone 1)**, our optical receiver had to detect weak laser-tag photodiode pulses across **nine player frequencies (1250 Hz to 3636 Hz)** using **at most two operational amplifiers (one MCP6002 dual IC)** while rejecting:
+## What I Was Trying to Do (The Problem)
+In **EC EN 340 Lab 3 (Milestone 1)**, I needed to design and simulate a dual-op-amp optical receiver capable of detecting weak laser-tag photodiode signals across **nine player frequencies (1250 Hz to 3636 Hz)** using **at most two operational amplifiers (one MCP6002 dual IC)** while rejecting:
 * **1 mA DC** ambient sunlight (`In1`),
 * **400 nA optical interference at 100 Hz** (`In2`) and **20 kHz** (`In3`), and
 * **30 mV power-supply ripple at 1481 Hz** (`V1`).
 
-In an early portfolio draft, I presented the two op-amps' resistor ratios (R<sub>f</sub> / R<sub>in</sub> = 1 MΩ / 1 kΩ = 1000 V/V per stage) as 120 dB (10<sup>6</sup> V/V) of achieved passband gain and referenced `Is = 1 pA` from a screenshot without reconciling it with the assignment's true signal current. In reality, **unbuffered passive RC stages heavily load one another**, and **the MCP6002's 1 MHz Gain-Bandwidth Product (GBW) limits closed-loop gain and upper-band flatness**.
+Equally important, I needed to accurately model **why real active/passive cascades deviate from idealized textbook resistor ratios**—accounting for **inter-stage loading between unbuffered passive RC sections** and the **MCP6002's 1 MHz Gain-Bandwidth Product (GBW)** rather than naively multiplying 1 MΩ / 1 kΩ = 1000 V/V (60 dB) per stage into a 120 dB claim.
 
 ## My Contribution
-I designed the Milestone 1 hybrid passive-active bandpass chain (`M1.cir`) and performed a complete **NGspice AC, 9-frequency flatness, and signal-minus-noise audit** accounting for passive loading and op-amp GBW:
-1. **Photodiode Transducer (`R1 = 2.5 kΩ`):** Converts the **40 nA target AC player current (`Is`)** into an input voltage of v<sub>in</sub> = 40 nA × 2.5 kΩ = **0.10 mV peak (0.20 mV<sub>pp</sub>)** while holding V(in)<sub>DC</sub> = 2.50 V (0.80 V reverse bias across `D1`) under 1 mA DC sunlight.
+I architected the Milestone 1 hybrid passive-active bandpass chain (`M1.cir`) and personally executed the **NGspice complex transfer-function, 9-frequency flatness, and signal-minus-noise verification audit**:
+1. **Photodiode Transducer (`R1 = 2.5 kΩ`):** Selected R<sub>1</sub> = 2.5 kΩ to convert the **40 nA target AC player current (`Is`)** into v<sub>in</sub> = 40 nA × 2.5 kΩ = **0.10 mV peak (0.20 mV<sub>pp</sub>)** while holding V(in)<sub>DC</sub> = 2.50 V (0.80 V reverse bias across `D1`) under 1 mA DC sunlight.
 2. **Hybrid Bandpass Topology (`M1.cir`):** Flanked two inverting active bandpass op-amps (`X1, X2`: R<sub>in</sub> = 1 kΩ, C<sub>in</sub> = 159 nF, R<sub>f</sub> = 1 MΩ, C<sub>f</sub> = 15.9 pF) with a 3-stage passive RC high-pass pre-filter (C = 15 nF, R = 10.6 kΩ, nominal f<sub>L</sub> ≈ 1.00 kHz) and a 3-stage passive RC low-pass post-filter (R = 1.6 kΩ, C = 10 nF, nominal f<sub>H</sub> ≈ 9.95 kHz).
+3. **Stage-by-Stage Loading &amp; GBW Isolation in NGspice:** Simulated three parallel circuits in NGspice—(a) unloaded ideal op-amps, (b) passive-loaded ideal op-amps, and (c) passive-loaded 1 MHz GBW op-amps—alongside the official `M1.cir` MCP6002 macromodel to isolate every decibel of insertion loss and bandwidth roll-off.
 
 ---
 
-## Accounting for Passive Stage Loading & Op-Amp GBW (Why Achieved Gain Is 74.4–84.4 dB, Not 120 dB)
+## The Result (Verified Gain, Loading/GBW Breakdown, SNR & Player-Band Flatness)
 
-Multiplying isolated ideal resistor ratios (60 dB + 60 dB = 120 dB) ignores two dominant physical mechanisms verified in NGspice at 2000 Hz:
+### 1. Why Achieved Gain Is 74.4–84.4 dB (Not 120 dB): Loading & 1 MHz GBW Audit at 2000 Hz
 
 | Signal Chain Stage (`in` → `out`) | Ideal Unloaded Assumption | Loaded + 1 MHz GBW NGspice Model | Official `M1.cir` MCP6002 Macromodel | Physical Mechanism |
 | :--- | :--- | :--- | :--- | :--- |
@@ -43,43 +44,36 @@ Multiplying isolated ideal resistor ratios (60 dB + 60 dB = 120 dB) ignores two 
 | **Achieved Voltage Gain \|V(out)/V(in)\|** | 118.4 dB (naive ideal) | **84.41 dB (16,614 V/V)**<br>*(Ideal op-amp w/ loading: 98.4 dB)* | **74.4 dB (5,270 V/V)**<br>(1.054 V<sub>pp</sub> / 0.20 mV<sub>pp</sub>) | **−34 dB to −44 dB lower than naive 120 dB** due to passive loading + MCP6002 GBW |
 | **Achieved Transimpedance A<sub>Z</sub> = \|V(out)/I<sub>s</sub>\|** | 186.4 dBΩ (2.08 GΩ) | **151.34 dBΩ (36.89 MΩ)** | **142.4 dBΩ (13.18 MΩ)**<br>(1.054 V<sub>pp</sub> / 80 nA<sub>pp</sub>) | Exceeds the 134 dBΩ (5 MΩ) receiver guideline without saturating ±1.63 V rails |
 
----
-
-## Reconciling `Is = 1 pA` vs. `Is = 40 nA` & Official Signal-Minus-Noise (`M1.cir`)
-
-* **Why `Is = 1 pA` Appeared in the Earlier Screenshot (`NGspice_M1_screenshot.png`):** In the standardized EC EN 340 Milestone 1 testbench (`M1.cir`), **the actual assignment player signal condition is `Is = 40 nA`** (80 nA<sub>pp</sub> across 1250–3636 Hz, producing v<sub>in</sub> = 0.10 mV peak / 0.20 mV<sub>pp</sub> across R<sub>1</sub> = 2.5 kΩ). For **Test 1's Noise Measurement (`Vn`)**, the testbench reduces `Is` down to **`1 pA`** (effectively zeroing the player signal without removing the current-source node from SPICE) while activating all four interference sources simultaneously (`1 mA` DC, `400 nA @ 100 Hz`, `400 nA @ 20 kHz`, and `30 mV @ 1481 Hz`). My earlier screenshot was captured while `Is` was still set to `1p` from that noise test. At a literal 1 pA, the signal output is &lt; 40 µV—buried far beneath both the 0.296 V<sub>pp</sub> circuit noise floor and the thermal noise of R<sub>1</sub>.
-* **Verified Signal-Minus-Noise (`M1.cir` Official Autograder Evaluation — 7.0 / 8.0 Points, All Specs Passed):**
+### 2. Reconciling `Is = 1 pA` vs. `Is = 40 nA` & Actual Signal-Minus-Noise (`M1.cir`)
+* **Reconciling `Is = 1 pA` with Assignment Conditions:** In `M1.cir`, **the assignment's actual player signal condition is `Is = 40 nA`** (80 nA<sub>pp</sub> across 1250–3636 Hz, producing v<sub>in</sub> = 0.20 mV<sub>pp</sub> across R<sub>1</sub> = 2.5 kΩ). For **Test 1's Noise Measurement (`Vn`)**, the testbench sets `Is = 1 pA` to effectively turn off the player signal while running all four interference sources simultaneously (`1 mA` DC, `400 nA @ 100 Hz`, `400 nA @ 20 kHz`, and `30 mV @ 1481 Hz`). My earlier schematic screenshot had been captured while `Is` was left at `1p` from that noise test; at a literal 1 pA, output signal is &lt; 40 µV (below thermal Johnson noise and the 0.296 V<sub>pp</sub> noise floor).
+* **Verified `M1.cir` Signal-Minus-Noise (All 7/7 Required Spec Checks Passed):**
   * **Photodiode Reverse Bias:** **0.80 V** across `D1` (V(in)<sub>DC</sub> = 2.50 V &lt; 2.8 V) — **PASS**
-  * **Test 1 Signal Output (`Vs` at 2000 Hz with `Is = 40 nA`):** **1.054 V<sub>pp</sub>** (±0.527 V peak, cleanly unclipped inside the ±1.63 V rails)
-  * **Test 1 Noise Output (`Vn` with `Is = 1 pA` and all noise sources active):** **0.296 V<sub>pp</sub>** (reflecting **−68.8 dB** rejection at 100 Hz and **−49.6 dB** rejection at 20 kHz)
-  * **Actual Signal-Minus-Noise (`Vs − Vn`):** 1.054 V<sub>pp</sub> − 0.296 V<sub>pp</sub> = **0.758 V<sub>pp</sub>** (3.8× above the &gt; 0.20 V<sub>pp</sub> requirement; SNR = +11.0 dB) — **PASS**
+  * **Test 1 Signal (`Vs` at 2000 Hz, `Is = 40 nA`):** **1.054 V<sub>pp</sub>** (±0.527 V peak, unclipped inside ±1.63 V rails)
+  * **Test 1 Noise (`Vn` at `Is = 1 pA`, all noise active):** **0.296 V<sub>pp</sub>** (−68.8 dB @ 100 Hz, −49.6 dB @ 20 kHz)
+  * **Net Signal-Minus-Noise (`Vs − Vn`):** 1.054 V<sub>pp</sub> − 0.296 V<sub>pp</sub> = **0.758 V<sub>pp</sub>** (3.8× above the &gt; 0.20 V<sub>pp</sub> requirement; SNR = +11.0 dB) — **PASS**
 
----
-
-## Verified Player-Band Flatness Across All 9 Frequencies (1250 Hz – 3636 Hz)
-
-In **Test 2 (`M1.cir`)**, `Is = 40 nA` was swept across all nine laser-tag player frequencies:
+### 3. Verified Player-Band Flatness Across All 9 Frequencies (1250 Hz – 3636 Hz)
 
 | Player Freq (Hz) | 1250 | 1481 | 1739 (Max) | 2000 | 2353 | 2667 | 3077 | 3333 | 3636 (Min) | Flatness Metric (Max − Min) / Min |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Output V<sub>s</sub> (V<sub>pp</sub>)** | **0.984** | **1.092** | **1.099** | **1.054** | **0.970** | **0.890** | **0.790** | **0.731** | **0.664** | **0.655 &lt; 0.707 (PASS)** |
 
-* **Upper-Band Droop Diagnosis:** Output peaked at **1739 Hz (1.099 V<sub>pp</sub>)** and rolled off by **39.6% (−4.38 dB)** to **0.664 V<sub>pp</sub> at 3636 Hz**. While the resulting variation metric of **0.655** passed the &lt; 0.707 specification, this upper-band droop—caused directly by the MCP6002's 1 MHz GBW pole (f<sub>3dB</sub> ≈ 1 kHz at 60 dB gain) stacked with three passive LPF poles—is precisely what motivated us to **eliminate the passive RC filters during breadboard &amp; PCB prototyping ([see Artifact 3](/posts/artifact-4-netlist-verification/))**, which cut flatness variation down to **0.121** on the breadboard and **0.332** on the final PCB!
+* **Upper-Band Droop Diagnosis:** Output peaked at **1739 Hz (1.099 V<sub>pp</sub>)** and rolled off by **39.6% (−4.38 dB)** to **0.664 V<sub>pp</sub> at 3636 Hz** (flatness metric **0.655 &lt; 0.707**). Recognizing that this upper-band droop came from operating both 1 MHz GBW op-amps at 60 dB gain (f<sub>3dB</sub> ≈ 1 kHz) alongside three passive LPF poles directly guided our breadboard &amp; PCB redesign in [Artifact 3](/posts/artifact-4-netlist-verification/).
 
-## Verified NGspice Bode (Loading + GBW) & 9-Frequency Player-Band Sweep Plots
+### Verified NGspice Bode (Loading + GBW) & 9-Frequency Player-Band Sweep Plots
 ![Artifact 2 NGspice Bode and Official M1.cir Sweep](/images/plot_artifact2_bode_transient.png)
-
-## What This Artifact Demonstrates
-* **Non-Ideal Active Filter Analysis:** Accounting for passive inter-stage loading (−20.1 dB HPF loss, −3.2 dB LPF loss) and op-amp Gain-Bandwidth limits (f<sub>3dB</sub> = GBW / A<sub>CL</sub>) rather than multiplying ideal stage resistor ratios.
-* **End-to-End Receiver Verification:** Establishing quantitative signal-minus-noise (0.758 V<sub>pp</sub>), passband flatness (0.655), photodiode reverse bias (0.80 V), and unclipped rail headroom (±0.527 V inside ±1.63 V).
 
 ---
 
-## Evidence of Revision (Based on Feedback)
-* **TA Portfolio Review Revision:** Replaced the unsupported "120 dB achieved passband gain" claim with the exact loaded + 1 MHz GBW Bode analysis and official `M1.cir` results (74.4 dB / 1.054 V<sub>pp</sub> at 2000 Hz), reconciled `Is = 1 pA` (Test 1 noise-measurement setting) with the true `Is = 40 nA` player signal condition, added the 9-frequency flatness sweep (0.655 &lt; 0.707) and actual signal-minus-noise (0.758 V<sub>pp</sub>), and updated the schematic below to reflect `Is = 40 nA`.
+## What I Learned & Revised
+* **Replacing Idealized Resistor-Ratio Claims with Empirical Transfer Functions:** Based on TA feedback, I revised my analysis from an idealized 120 dB gain claim to a verified non-ideal breakdown showing −20.1 dB passive HPF loading, −3.2 dB LPF loading, and 1 MHz GBW roll-off (74.4 dB in `M1.cir`), reconciled `Is = 1 pA` vs. `Is = 40 nA`, and updated the schematic below to show `Is = 40 nA`.
+* **Understanding the Gain-Bandwidth vs. Flatness Trade-Off:** I learned that asking a 1 MHz GBW op-amp for 60 dB (1000 V/V) gain pulls its closed-loop bandwidth down to 1 kHz—explaining why lowering Stage 2's gain to 46 dB (200 V/V, f<sub>3dB</sub> ≈ 5 kHz) on our physical hardware flattened the 1250–3636 Hz passband dramatically (from 0.655 to 0.121).
 
-## Design Journey Note
-* **Start of Semester vs. Now:** At the beginning of EC EN 340, I assumed cascading filter stages meant simply adding their ideal dB gains. I can now quantify inter-stage impedance loading, predict how a 1 MHz GBW op-amp rolls off high-gain stages above 1 kHz, and use upper-band droop data to guide hardware redesigns.
+## What This Artifact Demonstrates About My Engineering Ability
+* **Non-Ideal Analog Signal-Chain Modeling:** Quantifying inter-stage impedance loading and finite op-amp Gain-Bandwidth effects in multi-pole active/passive filters.
+* **Rigorous Verification &amp; Interpretation:** Establishing signal-minus-noise margin (0.758 V<sub>pp</sub>), 9-frequency passband flatness (0.655), DC sensor reverse bias (0.80 V), and unclipped dynamic range with consistent numerical evidence.
+
+---
 
 ## Milestone 1 Receiver Schematic (`Is = 40 nA` Signal Condition)
 ![Milestone 1 Full System Schematic with Is = 40 nA](/images/lab3_m1_schematic_40na.png)
